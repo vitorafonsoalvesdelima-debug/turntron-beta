@@ -400,7 +400,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
         </div>
         <h2 class="big-q" id="welcomeTitle" tabindex="-1">A tua escala, <span class="accent">preenchida sozinha</span></h2>
-        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b> e <b>074SO (20 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
+        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b>, <b>074SO (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
         <p class="intro">Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.</p>
         <ul class="benefits">
           <li>
@@ -452,6 +452,10 @@
           <button type="button" class="matrix-card" data-matrix="074SO" aria-pressed="false">
             <span class="m-name">074SO</span><span class="m-weeks">20 semanas</span>
             <small>PL – OAEs das Boxes Preparação: FT · A 00:00–08:00 · B 07:00–15:30 · C 08:00–16:30 · D 15:00–23:30 · E 16:00–00:30 · F1/F folgas.</small>
+          </button>
+          <button type="button" class="matrix-card" data-matrix="970SP" aria-pressed="false">
+            <span class="m-name">970SP</span><span class="m-weeks">30 semanas</span>
+            <small>Horário Especial: SP · A 04:00–13:00 · B 05:00–14:00 · F1/F folgas.</small>
           </button>
         </div>
         <p class="matrix-warn hidden" id="matrixWarn" role="status"></p>
@@ -631,8 +635,9 @@
      862SP (20 semanas, A 07:00 / B 11:00 / C 14:00 / D 15:00 + F1/F),
      073SO (18 semanas, PL – OAEs das Navetes Preparação: FT, códigos
      A-E/G/H/I + F1/F), 203AO (26 semanas, PL – OAEs Assistência: H24,
-     códigos A-E/G-O + F1/F) e 074SO (20 semanas, PL – OAEs das Boxes
-     Preparação: FT, códigos A-E + F1/F), grelhas de segunda a domingo tal como nos
+     códigos A-E/G-O + F1/F), 074SO (20 semanas, PL – OAEs das Boxes
+     Preparação: FT, códigos A-E + F1/F) e 970SP (30 semanas, Horário
+     Especial: SP, códigos A/B + F1/F), grelhas de segunda a domingo tal como nos
      documentos.
      Cada tester escolhe a sua no onboarding; quem já tinha uma matriz
      configurada mantém matriz, âncora e exceções ao atualizar. */
@@ -879,6 +884,47 @@
         ["D","D","D","F","E","E","E"],     /* 18 */
         ["E","F1","F","C","C","C","C"],    /* 19 */
         ["C","F1","F","B","B","B","B"]     /* 20 */
+      ]
+    },
+    "970SP": {
+      name: "970SP",
+      codesLabel: "A, B, F1, F",
+      codes: {
+        A:{start:"04:00",end:"13:00",nome:"Turno da manhã"},
+        B:{start:"05:00",end:"14:00",nome:"Turno da manhã"},
+        F1:{folga:"Folga complementar"}, F:{folga:"Folga semanal"}
+      },
+      grid: [
+        ["B","B","B","F","A","A","A"],   /* 1 */
+        ["A","A","F1","F","B","B","B"],   /* 2 */
+        ["F","A","A","A","A","F1","F1"],   /* 3 */
+        ["B","B","B","F","A","A","A"],   /* 4 */
+        ["F","B","B","B","B","F1","F1"],   /* 5 */
+        ["A","A","A","F","B","B","B"],   /* 6 */
+        ["B","B","F1","F","A","A","A"],   /* 7 */
+        ["F","B","B","B","B","F1","F1"],   /* 8 */
+        ["A","A","A","F","B","B","B"],   /* 9 */
+        ["F","A","A","A","A","F1","F1"],   /* 10 */
+        ["B","B","B","F","A","A","A"],   /* 11 */
+        ["A","A","F1","F","B","B","B"],   /* 12 */
+        ["F","A","A","A","A","F1","F1"],   /* 13 */
+        ["B","B","B","F","A","A","A"],   /* 14 */
+        ["F","B","B","B","B","F1","F1"],   /* 15 */
+        ["A","A","A","F","B","B","B"],   /* 16 */
+        ["B","B","F1","F","A","A","A"],   /* 17 */
+        ["F","B","B","B","B","F1","F1"],   /* 18 */
+        ["A","A","A","F","B","B","B"],   /* 19 */
+        ["F","A","A","A","A","F1","F1"],   /* 20 */
+        ["B","B","B","F","A","A","A"],   /* 21 */
+        ["A","A","F1","F","B","B","B"],   /* 22 */
+        ["F","A","A","A","A","F1","F1"],   /* 23 */
+        ["B","B","B","F","A","A","A"],   /* 24 */
+        ["F","B","B","B","B","F1","F1"],   /* 25 */
+        ["A","A","A","F","B","B","B"],   /* 26 */
+        ["B","B","F1","F","A","A","A"],   /* 27 */
+        ["F","B","B","B","B","F1","F1"],   /* 28 */
+        ["A","A","A","F","B","B","B"],   /* 29 */
+        ["F1","F","A","A","A","F1","F1"]   /* 30 */
       ]
     }
   };
@@ -1552,7 +1598,7 @@
       : 'A tua escala, <span class="accent">preenchida sozinha</span>';
     $("welcomeSub").innerHTML = reconfiguring
       ? "Estás na <b>matriz "+matrixId+"</b>. Podes mantê-la ou trocar para outra e confirmar outra vez o dia e a semana em que estás. As tuas <b>trocas, folgas, férias e faltas ficam guardadas</b> — nada se apaga."
-      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b> e <b>074SO (20 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
+      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b>, <b>074SO (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
     $("cancelOnboardBtn").classList.toggle("hidden", !reconfiguring);
     $("appMain").classList.add("hidden");
     $("configBtn").classList.add("hidden");
