@@ -33,7 +33,13 @@
     padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 28px)}
   button{font:inherit; cursor:pointer; min-height:44px; color:inherit}
   input,select{font:inherit; font-size:16px; color:var(--ink)}
-  .wrap{max-width:880px; margin:0 auto; padding:18px 16px 0}
+  /* safe-area-top: em modo app instalada (standalone, viewport-fit=cover)
+     o conteúdo começava atrás da barra de estado do iPhone e o logótipo
+     e o botão Som ficavam cortados/desfocados. No browser o inset é 0. */
+  .wrap{max-width:880px; margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top, 0px))
+            calc(16px + env(safe-area-inset-right, 0px)) 0
+            calc(16px + env(safe-area-inset-left, 0px))}
   .hidden{display:none !important}
 
   header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 4px}
