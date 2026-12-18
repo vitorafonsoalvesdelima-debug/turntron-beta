@@ -156,8 +156,21 @@
   .day.tarde .t{color:var(--magenta); text-shadow:0 0 9px rgba(255,46,136,.8)}
   .day.folga{border-color:rgba(46,255,168,.35); background:linear-gradient(180deg,rgba(46,255,168,.09),transparent)}
   .day.folga .t{color:var(--green); text-shadow:0 0 9px rgba(46,255,168,.65)}
-  .day.today{box-shadow:0 0 0 2px var(--ink),0 0 18px rgba(234,242,255,.35)}
+  /* hoje (opção 5, branco): contorno branco 3px, fundo branco
+     translúcido, brilho branco e selo «HOJE». Especificidade maior
+     para vencer as cores do turno/exceção sem as apagar. */
+  .grid{margin-top:8px}
+  .grid .day.today{border-color:#fff; z-index:1;
+    background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.10));
+    box-shadow:0 0 0 3px #fff,0 0 22px rgba(255,255,255,.55),0 0 44px rgba(255,255,255,.25)}
+  .day.today .n{color:#fff; text-shadow:0 0 10px rgba(255,255,255,.8)}
+  .day .today-badge{position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    z-index:2; background:#fff; color:#0a0d24; border-radius:999px;
+    padding:2px 8px; font-size:10px; font-weight:700; letter-spacing:.12em;
+    line-height:1.3; white-space:nowrap; box-shadow:0 0 14px rgba(255,255,255,.65)}
   .day.sel{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,196,0,.45)}
+  .grid .day.today.sel{box-shadow:0 0 0 3px #fff,inset 0 0 0 2px var(--gold),
+    0 0 22px rgba(255,255,255,.55),0 0 44px rgba(255,255,255,.25)}
   @media (max-width:560px){.day{min-height:84px; border-radius:11px} .day .n{font-size:15px} .day .t{font-size:14px} .day .h{font-size:11.5px} .dow,.grid{gap:5px}}
 
   .day-detail{margin-top:14px; border:1.5px solid rgba(255,196,0,.55); border-radius:16px;
@@ -387,7 +400,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
         </div>
         <h2 class="big-q" id="welcomeTitle" tabindex="-1">A tua escala, <span class="accent">preenchida sozinha</span></h2>
-        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b> e <b>073SO (18 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
+        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b> e <b>203AO (26 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
         <p class="intro">Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.</p>
         <ul class="benefits">
           <li>
@@ -431,6 +444,10 @@
           <button type="button" class="matrix-card" data-matrix="073SO" aria-pressed="false">
             <span class="m-name">073SO</span><span class="m-weeks">18 semanas</span>
             <small>PL – OAEs das Navetes Preparação: FT · A 04:00–13:00 · B 05:00–14:00 · C 06:00–15:00 · D 07:30–16:00 · E 11:00–19:30 · G 14:00–22:30 · H 15:30–00:00 · I 16:30–01:00 · F1/F folgas.</small>
+          </button>
+          <button type="button" class="matrix-card" data-matrix="203AO" aria-pressed="false">
+            <span class="m-name">203AO</span><span class="m-weeks">26 semanas</span>
+            <small>PL – OAEs Assistência: H24 · A 00:00–08:00 · B 04:00–13:00 · C 05:00–14:00 · D 06:00–15:00 · E 07:00–15:30 · G 08:00–16:30 · H 11:00–16:00 · I 13:00–21:30 · J 13:30–22:30 · K 14:30–23:30 · L 15:30–00:00 · M 15:30–00:30 · N 16:30–21:30 · O 16:30–01:00 · F1/F folgas.</small>
           </button>
         </div>
         <p class="matrix-warn hidden" id="matrixWarn" role="status"></p>
@@ -607,9 +624,11 @@
 
   /* Matrizes Menzies: 204AO (40 semanas, códigos A-P + F1/F),
      813SP (24 semanas, A Manhã / B Intermédio / C Tarde + F1/F),
-     862SP (20 semanas, A 07:00 / B 11:00 / C 14:00 / D 15:00 + F1/F) e
+     862SP (20 semanas, A 07:00 / B 11:00 / C 14:00 / D 15:00 + F1/F),
      073SO (18 semanas, PL – OAEs das Navetes Preparação: FT, códigos
-     A-E/G/H/I + F1/F), grelhas de segunda a domingo tal como nos documentos.
+     A-E/G/H/I + F1/F) e 203AO (26 semanas, PL – OAEs Assistência: H24,
+     códigos A-E/G-O + F1/F), grelhas de segunda a domingo tal como nos
+     documentos.
      Cada tester escolhe a sua no onboarding; quem já tinha uma matriz
      configurada mantém matriz, âncora e exceções ao atualizar. */
   var MATRICES = {
@@ -772,6 +791,55 @@
         ["I","I","F1","F","B","B","B"],   /* 16 */
         ["B","B","F1","F","C","C","C"],   /* 17 */
         ["F","E","E","E","E","F1","F"]    /* 18 */
+      ]
+    },
+    "203AO": {
+      name: "203AO",
+      codesLabel: "A–E, G–O, F1, F",
+      codes: {
+        A:{start:"00:00",end:"08:00",nome:"Turno da noite/madrugada"},
+        B:{start:"04:00",end:"13:00",nome:"Turno da manhã"},
+        C:{start:"05:00",end:"14:00",nome:"Turno da manhã"},
+        D:{start:"06:00",end:"15:00",nome:"Turno da manhã"},
+        E:{start:"07:00",end:"15:30",nome:"Turno da manhã"},
+        G:{start:"08:00",end:"16:30",nome:"Turno da manhã"},
+        H:{start:"11:00",end:"16:00",nome:"Turno intermédio"},
+        I:{start:"13:00",end:"21:30",nome:"Turno da tarde"},
+        J:{start:"13:30",end:"22:30",nome:"Turno da tarde"},
+        K:{start:"14:30",end:"23:30",nome:"Turno da tarde/noite"},
+        L:{start:"15:30",end:"00:00",nome:"Turno da tarde/noite"},
+        M:{start:"15:30",end:"00:30",nome:"Turno da tarde/noite"},
+        N:{start:"16:30",end:"21:30",nome:"Turno da tarde/noite"},
+        O:{start:"16:30",end:"01:00",nome:"Turno da tarde/noite"},
+        F1:{folga:"Folga complementar"}, F:{folga:"Folga semanal"}
+      },
+      grid: [
+        ["M","F1","F","H","H","H","F"],    /* 1 */
+        ["G","E","E","E","E","F1","F"],   /* 2 */
+        ["I","I","I","I","I","F1","F"],   /* 3 */
+        ["B","B","B","F1","F","M","L"],   /* 4 */
+        ["L","L","L","F1","F","M","M"],   /* 5 */
+        ["M","O","O","F1","F","E","E"],   /* 6 */
+        ["E","E","E","F1","F","A","A"],   /* 7 */
+        ["A","A","F1","F","M","M","M"],   /* 8 */
+        ["M","M","F1","F","C","C","F"],   /* 9 */
+        ["G","D","D","D","D","F1","F"],   /* 10 */
+        ["D","D","D","D","D","F1","F"],   /* 11 */
+        ["D","D","D","F","M","M","M"],    /* 12 */
+        ["M","M","F1","F","D","D","D"],   /* 13 */
+        ["D","D","F1","F","O","O","O"],   /* 14 */
+        ["O","F1","F","C","C","C","C"],   /* 15 */
+        ["F1","F","L","L","L","K","K"],   /* 16 */
+        ["F1","F","E","E","E","E","E"],   /* 17 */
+        ["F1","F","D","D","D","D","D"],   /* 18 */
+        ["F1","F","A","A","A","F1","F"],  /* 19 */
+        ["J","J","M","M","M","F1","F"],   /* 20 */
+        ["E","E","E","E","E","F1","F"],   /* 21 */
+        ["B","B","B","B","F1","F","D"],   /* 22 */
+        ["D","D","D","D","F1","F","N"],   /* 23 */
+        ["N","N","F","O","M","M","M"],    /* 24 */
+        ["M","F1","F","D","D","D","D"],   /* 25 */
+        ["D","F1","F","M","M","M","M"]    /* 26 */
       ]
     }
   };
@@ -1150,12 +1218,14 @@
         (d.getMonth()!==view.getMonth() ? " out" : "") +
         (iso(d)===iso(today) ? " today" : "") +
         (selected===iso(d) ? " sel" : "");
-      var aria = cap(fmtDay.format(d)) + (e.ex
+      var isToday = iso(d)===iso(today);
+      var aria = cap(fmtDay.format(d)) + (isToday ? ", hoje" : "") + (e.ex
         ? ", exceção: "+exName(e.ex)+", na matriz "+c.code+" ("+describe(c.code)+")"
         : ", código "+c.code+", "+describe(c.code)) +
         ", semana "+c.week+" de "+WEEKS;
       html += '<button type="button" class="'+cls+'" data-date="'+iso(d)+'" ' +
         'aria-label="'+aria+'">' +
+        (isToday ? '<span class="today-badge" aria-hidden="true">HOJE</span>' : "") +
         (e.ex ? '<span class="ex-mark" aria-hidden="true">⇄</span>' : "") +
         '<span class="n">'+d.getDate()+'</span>' +
         '<span class="t'+(e.label.length>2?" long":"")+'">'+e.label+'</span>' +
@@ -1334,15 +1404,33 @@
       var col=i%7, row=Math.floor(i/7);
       var px=gx+col*cw+5, py=gy+18+row*ch, pw=cw-10, ph=ch-12;
       x.globalAlpha = d.getMonth()===view.getMonth() ? 1 : 0.3;
+      var isToday = iso(d)===iso(today);
       x.fillStyle="#0e1230";
       x.beginPath();
       if (x.roundRect) x.roundRect(px,py,pw,ph,18); else x.rect(px,py,pw,ph);
       x.fill();
-      x.strokeStyle = iso(d)===iso(today) ? "#eaf2ff" : KIND[kind].hex;
-      x.lineWidth = iso(d)===iso(today) ? 4 : 2;
+      if (isToday){ /* opção 5 branco, igual ao calendário */
+        x.fillStyle="rgba(255,255,255,.20)";
+        x.beginPath();
+        if (x.roundRect) x.roundRect(px,py,pw,ph,18); else x.rect(px,py,pw,ph);
+        x.fill();
+        x.shadowColor="rgba(255,255,255,.65)"; x.shadowBlur=22;
+      }
+      x.strokeStyle = isToday ? "#ffffff" : KIND[kind].hex;
+      x.lineWidth = isToday ? 5 : 2;
       if (x.setLineDash) x.setLineDash(e.ex ? [8,6] : []);
       x.stroke();
+      x.shadowBlur=0;
       if (x.setLineDash) x.setLineDash([]);
+      if (isToday){ /* selo «HOJE» branco, texto escuro, no topo da célula */
+        var bw=72, bh=30, bx=px+pw/2-bw/2, by=py-bh/2;
+        x.fillStyle="#ffffff";
+        x.beginPath();
+        if (x.roundRect) x.roundRect(bx,by,bw,bh,15); else x.rect(bx,by,bw,bh);
+        x.fill();
+        x.fillStyle="#0a0d24"; x.font="700 19px Rajdhani, sans-serif";
+        x.fillText("HOJE", px+pw/2, by+21);
+      }
       x.fillStyle="#eaf2ff"; x.font="700 30px Rajdhani, sans-serif";
       x.fillText(String(d.getDate()), px+pw/2, py+42);
       if (e.ex){
@@ -1425,7 +1513,7 @@
       : 'A tua escala, <span class="accent">preenchida sozinha</span>';
     $("welcomeSub").innerHTML = reconfiguring
       ? "Estás na <b>matriz "+matrixId+"</b>. Podes mantê-la ou trocar para outra e confirmar outra vez o dia e a semana em que estás. As tuas <b>trocas, folgas, férias e faltas ficam guardadas</b> — nada se apaga."
-      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b> e <b>073SO (18 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
+      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b> e <b>203AO (26 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
     $("cancelOnboardBtn").classList.toggle("hidden", !reconfiguring);
     $("appMain").classList.add("hidden");
     $("configBtn").classList.add("hidden");
