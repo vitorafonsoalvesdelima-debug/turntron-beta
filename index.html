@@ -400,7 +400,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
         </div>
         <h2 class="big-q" id="welcomeTitle" tabindex="-1">A tua escala, <span class="accent">preenchida sozinha</span></h2>
-        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b> e <b>203AO (26 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
+        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b> e <b>074SO (20 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
         <p class="intro">Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.</p>
         <ul class="benefits">
           <li>
@@ -448,6 +448,10 @@
           <button type="button" class="matrix-card" data-matrix="203AO" aria-pressed="false">
             <span class="m-name">203AO</span><span class="m-weeks">26 semanas</span>
             <small>PL – OAEs Assistência: H24 · A 00:00–08:00 · B 04:00–13:00 · C 05:00–14:00 · D 06:00–15:00 · E 07:00–15:30 · G 08:00–16:30 · H 11:00–16:00 · I 13:00–21:30 · J 13:30–22:30 · K 14:30–23:30 · L 15:30–00:00 · M 15:30–00:30 · N 16:30–21:30 · O 16:30–01:00 · F1/F folgas.</small>
+          </button>
+          <button type="button" class="matrix-card" data-matrix="074SO" aria-pressed="false">
+            <span class="m-name">074SO</span><span class="m-weeks">20 semanas</span>
+            <small>PL – OAEs das Boxes Preparação: FT · A 00:00–08:00 · B 07:00–15:30 · C 08:00–16:30 · D 15:00–23:30 · E 16:00–00:30 · F1/F folgas.</small>
           </button>
         </div>
         <p class="matrix-warn hidden" id="matrixWarn" role="status"></p>
@@ -626,8 +630,9 @@
      813SP (24 semanas, A Manhã / B Intermédio / C Tarde + F1/F),
      862SP (20 semanas, A 07:00 / B 11:00 / C 14:00 / D 15:00 + F1/F),
      073SO (18 semanas, PL – OAEs das Navetes Preparação: FT, códigos
-     A-E/G/H/I + F1/F) e 203AO (26 semanas, PL – OAEs Assistência: H24,
-     códigos A-E/G-O + F1/F), grelhas de segunda a domingo tal como nos
+     A-E/G/H/I + F1/F), 203AO (26 semanas, PL – OAEs Assistência: H24,
+     códigos A-E/G-O + F1/F) e 074SO (20 semanas, PL – OAEs das Boxes
+     Preparação: FT, códigos A-E + F1/F), grelhas de segunda a domingo tal como nos
      documentos.
      Cada tester escolhe a sua no onboarding; quem já tinha uma matriz
      configurada mantém matriz, âncora e exceções ao atualizar. */
@@ -840,6 +845,40 @@
         ["N","N","F","O","M","M","M"],    /* 24 */
         ["M","F1","F","D","D","D","D"],   /* 25 */
         ["D","F1","F","M","M","M","M"]    /* 26 */
+      ]
+    },
+    "074SO": {
+      name: "074SO",
+      codesLabel: "A–E, F1, F",
+      codes: {
+        A:{start:"00:00",end:"08:00",nome:"Turno da noite/madrugada"},
+        B:{start:"07:00",end:"15:30",nome:"Turno da manhã"},
+        C:{start:"08:00",end:"16:30",nome:"Turno da manhã"},
+        D:{start:"15:00",end:"23:30",nome:"Turno da tarde/noite"},
+        E:{start:"16:00",end:"00:30",nome:"Turno da tarde/noite"},
+        F1:{folga:"Folga complementar"}, F:{folga:"Folga semanal"}
+      },
+      grid: [
+        ["F1","F","A","A","A","F1","F"],   /* 1 */
+        ["D","D","D","D","F1","F","C"],    /* 2 */
+        ["B","B","B","F1","F","B","B"],    /* 3 */
+        ["B","B","B","F1","F","A","A"],    /* 4 */
+        ["A","A","F1","F","D","D","D"],    /* 5 */
+        ["F","E","E","D","D","D","F1"],    /* 6 */
+        ["F","C","C","B","B","F1","F"],    /* 7 */
+        ["D","D","F","E","E","E","E"],     /* 8 */
+        ["E","F1","F","C","C","C","C"],    /* 9 */
+        ["C","F1","F","B","B","B","B"],    /* 10 */
+        ["F1","F","A","A","A","F1","F"],   /* 11 */
+        ["D","D","D","D","F1","F","C"],    /* 12 */
+        ["B","B","B","F1","F","B","B"],    /* 13 */
+        ["B","B","B","F1","F","A","A"],    /* 14 */
+        ["A","A","F1","F","D","D","D"],    /* 15 */
+        ["F","E","E","D","D","D","F1"],    /* 16 */
+        ["F","C","C","B","B","F1","F"],    /* 17 */
+        ["D","D","D","F","E","E","E"],     /* 18 */
+        ["E","F1","F","C","C","C","C"],    /* 19 */
+        ["C","F1","F","B","B","B","B"]     /* 20 */
       ]
     }
   };
@@ -1513,7 +1552,7 @@
       : 'A tua escala, <span class="accent">preenchida sozinha</span>';
     $("welcomeSub").innerHTML = reconfiguring
       ? "Estás na <b>matriz "+matrixId+"</b>. Podes mantê-la ou trocar para outra e confirmar outra vez o dia e a semana em que estás. As tuas <b>trocas, folgas, férias e faltas ficam guardadas</b> — nada se apaga."
-      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b> e <b>203AO (26 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
+      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b>, <b>073SO (18 semanas)</b>, <b>203AO (26 semanas)</b> e <b>074SO (20 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
     $("cancelOnboardBtn").classList.toggle("hidden", !reconfiguring);
     $("appMain").classList.add("hidden");
     $("configBtn").classList.add("hidden");
