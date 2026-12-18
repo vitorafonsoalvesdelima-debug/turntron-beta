@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04050e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TurnTron">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<title>TurnTron Beta — Matrizes 204AO e 813SP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04050e; --panel:#0a0d24; --panel2:#0e1230; --line:#232a5e;
+    --ink:#eaf2ff; --muted:#9aa7e8; --cyan:#00e5ff; --magenta:#ff2e88;
+    --green:#2effa8; --gold:#ffc400; --violet:#9d6bff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{margin:0; color:var(--ink); font-family:"Rajdhani",system-ui,sans-serif;
+    font-size:17px; line-height:1.35; min-height:100dvh;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,46,136,.14), transparent 60%),
+      radial-gradient(900px 600px at -10% 0%, rgba(0,229,255,.16), transparent 60%),
+      linear-gradient(180deg,#05061a 0%, var(--bg) 40%);
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 28px)}
+  button{font:inherit; cursor:pointer; min-height:44px; color:inherit}
+  input,select{font:inherit; font-size:16px; color:var(--ink)}
+  .wrap{max-width:880px; margin:0 auto; padding:18px 16px 0}
+  .hidden{display:none !important}
+
+  header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 4px}
+  .logo{font-family:"Orbitron",sans-serif; font-weight:900; font-size:clamp(30px,7vw,44px);
+    color:var(--cyan); text-shadow:0 0 10px rgba(0,229,255,.85),0 0 34px rgba(0,229,255,.45)}
+  .logo span{color:var(--magenta); text-shadow:0 0 10px rgba(255,46,136,.85),0 0 34px rgba(255,46,136,.45)}
+  .logo small{font-size:.38em; color:var(--gold); text-shadow:0 0 10px rgba(255,196,0,.8);
+    letter-spacing:.18em; vertical-align:.55em; margin-left:8px}
+  .sound-btn{display:flex; align-items:center; gap:8px; flex:none; color:var(--cyan);
+    background:rgba(0,229,255,.08); border:1.5px solid var(--cyan); border-radius:999px;
+    padding:8px 18px; font-weight:700; box-shadow:0 0 16px rgba(0,229,255,.35)}
+  .sound-btn.off{color:var(--muted); border-color:var(--line); background:transparent; box-shadow:none}
+  .sound-btn svg{width:20px;height:20px}
+  .today-line{color:var(--muted); font-weight:600; font-size:18px; margin:2px 0 0}
+  .rule{height:4px; border-radius:4px; margin:14px 0 18px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));
+    box-shadow:0 0 14px rgba(0,229,255,.5)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:22px; padding:18px; box-shadow:0 10px 34px rgba(0,0,0,.5); margin-top:16px}
+  .card h3{font-family:"Orbitron",sans-serif; font-size:19px; margin:0 0 6px}
+  .card .sub{color:var(--muted); font-weight:600; margin:0}
+  .k{color:var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px}
+  .pill{display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:5px 13px;
+    font-weight:700; font-size:14.5px; border:1.5px solid currentColor; flex:none}
+  .dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+
+  .hero{margin-top:0; border-color:rgba(0,229,255,.55);
+    box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 18px rgba(0,229,255,.14)}
+  .hero-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+  .hero-main{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline; margin-top:10px}
+  .hero-code{font-family:"Orbitron",sans-serif; font-weight:900; font-size:clamp(44px,11vw,64px);
+    line-height:1; color:var(--cyan); text-shadow:0 0 14px rgba(0,229,255,.8),0 0 40px rgba(0,229,255,.4)}
+  .hero-code.folga{color:var(--green); text-shadow:0 0 14px rgba(46,255,168,.8),0 0 40px rgba(46,255,168,.4)}
+  .hero-code.tarde{color:var(--magenta); text-shadow:0 0 14px rgba(255,46,136,.8),0 0 40px rgba(255,46,136,.4)}
+  .hero-code.inter{color:var(--violet); text-shadow:0 0 14px rgba(157,107,255,.85),0 0 40px rgba(157,107,255,.4)}
+  .hero-what{font-family:"Orbitron",sans-serif; font-weight:700; font-size:clamp(20px,5vw,28px)}
+  .hero-detail{color:var(--muted); font-weight:600; margin:10px 0 0; font-size:16.5px}
+  .hero-detail b{color:var(--ink)}
+  .cycle-bar{height:10px; border-radius:8px; border:1px solid var(--line); margin-top:14px;
+    background:rgba(4,5,14,.6); overflow:hidden}
+  .cycle-bar i{display:block; height:100%; border-radius:8px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));
+    box-shadow:0 0 12px rgba(0,229,255,.6)}
+
+  .setup{border-color:rgba(255,196,0,.55); box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 18px rgba(255,196,0,.12)}
+  .setup h3{color:var(--gold); text-shadow:0 0 12px rgba(255,196,0,.5)}
+  .setup-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px}
+  @media (max-width:560px){.setup-grid{grid-template-columns:1fr}}
+  label.fld{display:block; color:var(--muted); font-weight:700; font-size:14px;
+    letter-spacing:.05em; text-transform:uppercase; margin:12px 0 6px}
+  input[type="date"],select{width:100%; min-height:52px; border-radius:12px;
+    border:1.5px solid var(--line); background:rgba(4,5,14,.65); padding:10px 12px;
+    outline:none; color-scheme:dark; font-weight:700; font-size:18px}
+  input:focus,select:focus{border-color:var(--cyan); box-shadow:0 0 0 2px rgba(0,229,255,.25)}
+  .week-row{display:grid; grid-template-columns:52px 1fr 52px; gap:8px; align-items:stretch}
+  .week-row button{border-radius:12px; border:1.5px solid var(--line);
+    background:rgba(4,5,14,.5); color:var(--cyan); font-size:24px; font-weight:700; min-height:52px}
+  .week-row button:active{border-color:var(--cyan); box-shadow:0 0 14px rgba(0,229,255,.45)}
+  .fld-help{color:var(--muted); font-weight:600; font-size:15px; margin:6px 0 0}
+  .week-preview{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:16px}
+  .wp{border:1.5px solid var(--line); border-radius:12px; background:rgba(4,5,14,.5);
+    padding:7px 2px 6px; text-align:center; min-width:0}
+  .wp .d{color:var(--muted); font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase}
+  .wp .c{font-family:"Orbitron",sans-serif; font-weight:700; font-size:16px; line-height:1.2}
+  .wp .h{display:block; color:var(--muted); font-weight:600; font-size:11px; line-height:1.15}
+  .wp .h b,.day .h b{display:block; color:var(--ink); font-weight:700}
+  .wp .h span,.day .h span{display:block}
+  .wp.ref{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,196,0,.4); border-color:var(--gold)}
+  @media (max-width:560px){.wp .h{font-size:10.5px}}
+  .setup-result{margin:16px 0 0; border:1.5px solid rgba(0,229,255,.5); border-radius:14px;
+    background:linear-gradient(90deg,rgba(0,229,255,.12),rgba(0,229,255,.03));
+    padding:11px 14px; font-weight:600}
+  .setup-result b{color:var(--cyan)}
+  .btn{border-radius:14px; border:1.5px solid var(--line); background:rgba(4,5,14,.5);
+    color:var(--ink); font-weight:700; font-size:16px; padding:10px 16px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{color:#04121a; background:linear-gradient(90deg,var(--cyan),#4df3ff);
+    border-color:var(--cyan); box-shadow:0 0 18px rgba(0,229,255,.45)}
+  .btn.ghost-cyan{color:var(--cyan); border-color:rgba(0,229,255,.55)}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .btn-row .btn{flex:1 1 170px}
+
+  .next-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .next-grid .card{margin-top:14px}
+  @media (max-width:560px){.next-grid{grid-template-columns:1fr}.next-grid .card{margin-top:10px}}
+  .next .v{font-family:"Orbitron",sans-serif; font-weight:700; font-size:21px; margin-top:3px; overflow-wrap:anywhere}
+  .next .s{color:var(--muted); font-weight:600}
+
+  .cal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:24px 0 12px}
+  .cal-head h2{font-family:"Orbitron",sans-serif; font-weight:700; font-size:clamp(20px,5vw,27px); margin:0}
+  .nav{display:flex; gap:8px; align-items:center}
+  .nav button{width:44px; height:44px; border-radius:50%; flex:none; background:var(--panel2);
+    color:var(--cyan); border:1.5px solid var(--line); font-size:20px; font-weight:700; line-height:1}
+  .nav button:active{border-color:var(--cyan); box-shadow:0 0 14px rgba(0,229,255,.45)}
+  .nav .hoje{width:auto; border-radius:999px; padding:0 16px; font-size:15px}
+  .dow,.grid{display:grid; grid-template-columns:repeat(7,1fr); gap:7px}
+  .dow div{text-align:center; color:var(--muted); font-weight:700; font-size:13.5px;
+    letter-spacing:.1em; text-transform:uppercase; padding:2px 0 6px}
+  .day{position:relative; border-radius:14px; border:1.5px solid var(--line);
+    background:rgba(14,18,48,.55); color:var(--ink); padding:7px 2px 6px; min-height:90px;
+    display:flex; flex-direction:column; align-items:center; gap:1px}
+  .day:active{transform:scale(.95)}
+  .day .n{font-weight:700; font-size:16px; line-height:1.1}
+  .day .t{font-family:"Orbitron",sans-serif; font-weight:700; font-size:15px; line-height:1.15}
+  .day .h{display:block; text-align:center; font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.15}
+  .day.out{opacity:.32}
+  .day.manha{border-color:rgba(0,229,255,.55); background:linear-gradient(180deg,rgba(0,229,255,.16),rgba(0,229,255,.04))}
+  .day.manha .t{color:var(--cyan); text-shadow:0 0 9px rgba(0,229,255,.8)}
+  .day.inter{border-color:rgba(157,107,255,.6); background:linear-gradient(180deg,rgba(157,107,255,.18),rgba(157,107,255,.04))}
+  .day.inter .t{color:var(--violet); text-shadow:0 0 9px rgba(157,107,255,.85)}
+  .day.tarde{border-color:rgba(255,46,136,.55); background:linear-gradient(180deg,rgba(255,46,136,.16),rgba(255,46,136,.04))}
+  .day.tarde .t{color:var(--magenta); text-shadow:0 0 9px rgba(255,46,136,.8)}
+  .day.folga{border-color:rgba(46,255,168,.35); background:linear-gradient(180deg,rgba(46,255,168,.09),transparent)}
+  .day.folga .t{color:var(--green); text-shadow:0 0 9px rgba(46,255,168,.65)}
+  .day.today{box-shadow:0 0 0 2px var(--ink),0 0 18px rgba(234,242,255,.35)}
+  .day.sel{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,196,0,.45)}
+  @media (max-width:560px){.day{min-height:84px; border-radius:11px} .day .n{font-size:15px} .day .t{font-size:14px} .day .h{font-size:11.5px} .dow,.grid{gap:5px}}
+
+  .day-detail{margin-top:14px; border:1.5px solid rgba(255,196,0,.55); border-radius:16px;
+    background:rgba(4,5,14,.5); padding:13px 15px; font-weight:600}
+  .day-detail b{color:var(--gold)}
+  .day-detail:empty{display:none}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; color:var(--muted);
+    font-weight:600; font-size:15px}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .sw{width:13px;height:13px;border-radius:4px;border:1.5px solid currentColor;
+    background:rgba(255,255,255,.08);flex:none}
+  .hint{color:var(--muted); font-weight:600; margin:14px 2px 0; font-size:15.5px}
+
+  .sum-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px}
+  @media (max-width:560px){.sum-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(4,5,14,.45); border:1px solid var(--line); border-radius:16px;
+    padding:12px; text-align:center}
+  .stat .v{font-family:"Orbitron",sans-serif; font-weight:700; font-size:25px}
+  .stat .k{font-size:12.5px}
+
+  details.codes{margin-top:16px}
+  details.codes>summary{cursor:pointer; min-height:48px; display:flex; align-items:center;
+    font-family:"Orbitron",sans-serif; font-weight:700; font-size:17px; color:var(--cyan)}
+  .codes-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:8px; margin-top:8px}
+  .code-cell{border:1px solid var(--line); border-radius:12px; background:rgba(4,5,14,.5);
+    padding:9px 11px; font-weight:600}
+  .code-cell .c{font-family:"Orbitron",sans-serif; font-weight:900; font-size:18px}
+  .code-cell .h{color:var(--muted); font-size:14.5px}
+  .matrix-scroll{margin-top:14px; display:grid; gap:3px}
+  .mrow{display:grid; grid-template-columns:34px repeat(7,1fr); gap:3px; text-align:center;
+    font-size:13.5px; font-weight:700}
+  .mrow .mw{color:var(--muted); display:flex; align-items:center; justify-content:center}
+  .mrow .mc{border:1px solid var(--line); border-radius:7px; padding:4px 0;
+    background:rgba(4,5,14,.5); min-width:0}
+  .mrow.cur .mc{border-color:rgba(255,196,0,.7)}
+  .mrow.cur .mw{color:var(--gold)}
+  .mrow.head{color:var(--muted); font-size:12px; letter-spacing:.04em}
+  .mrow.head .mc{border:none; background:none}
+
+  /* exceções por dia (trocas/folga/férias/falta) sobre a matriz */
+  .day .ex-mark{position:absolute; top:2px; right:5px; color:var(--gold);
+    font-size:13px; font-weight:700; line-height:1;
+    text-shadow:0 0 8px rgba(255,196,0,.75)}
+  .day.has-ex{border-style:dashed}
+  .day.ferias{border-color:rgba(255,196,0,.6);
+    background:linear-gradient(180deg,rgba(255,196,0,.15),rgba(255,196,0,.04))}
+  .day.ferias .t{color:var(--gold); text-shadow:0 0 9px rgba(255,196,0,.7)}
+  .day.falta{border-color:rgba(255,107,107,.6);
+    background:linear-gradient(180deg,rgba(255,107,107,.15),rgba(255,107,107,.04))}
+  .day.falta .t{color:#ff6b6b; text-shadow:0 0 9px rgba(255,107,107,.7)}
+  .day .t.long{font-size:11px; letter-spacing:.03em; padding-top:3px}
+  @media (max-width:560px){.day .t.long{font-size:10px}}
+  .hero-code.ferias{color:var(--gold); text-shadow:0 0 14px rgba(255,196,0,.8),0 0 40px rgba(255,196,0,.4)}
+  .hero-code.falta{color:#ff6b6b; text-shadow:0 0 14px rgba(255,107,107,.8),0 0 40px rgba(255,107,107,.4)}
+  .hero-code.long{font-size:clamp(30px,8vw,46px)}
+  .day-detail .ex-state{margin-top:6px; color:var(--muted)}
+  .day-detail .ex-state b{color:var(--ink)}
+  .ex-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .ex-actions .btn{flex:1 1 118px; padding:9px 10px; font-size:15px}
+  .btn.active{border-color:var(--gold); color:var(--gold);
+    background:rgba(255,196,0,.09); box-shadow:0 0 14px rgba(255,196,0,.35)}
+  .btn.repor{color:var(--green); border-color:rgba(46,255,168,.55)}
+  .code-picker{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+    gap:8px; margin-top:10px}
+  .code-pick{border:1.5px solid var(--line); border-radius:12px;
+    background:rgba(4,5,14,.5); padding:8px 6px; text-align:center; min-height:56px}
+  .code-pick .c{font-family:"Orbitron",sans-serif; font-weight:700; font-size:17px; line-height:1.15}
+  .code-pick .h{display:block; color:var(--muted); font-weight:600; font-size:13px}
+  .code-pick.active{border-color:var(--gold); box-shadow:0 0 14px rgba(255,196,0,.4)}
+  .sum-ex{color:var(--muted); font-weight:600; margin:12px 2px 0; font-size:15.5px}
+  .sum-ex:empty{display:none}
+
+  /* ---------- onboarding estilo Fabulous: um passo de cada vez ---------- */
+  .today-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .config-btn{flex:none; color:var(--gold); background:rgba(255,196,0,.07);
+    border:1.5px solid rgba(255,196,0,.55); border-radius:999px; padding:6px 16px;
+    font-weight:700; font-size:15px; min-height:40px}
+  .config-btn:active{box-shadow:0 0 16px rgba(255,196,0,.4)}
+  .onboard{max-width:680px; margin:6px auto 0}
+  .onboard-card{margin-top:0; padding:clamp(20px,5vw,36px);
+    border-color:rgba(0,229,255,.5);
+    box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 22px rgba(0,229,255,.13)}
+  .onboard-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .onboard-step-lbl{color:var(--muted); font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; font-size:13px}
+  .cancel-btn{color:var(--muted); background:none; border:none; font-weight:700;
+    font-size:15px; padding:6px 4px; min-height:40px}
+  .cancel-btn:active{color:var(--ink)}
+  .progress-track{height:8px; border-radius:8px; border:1px solid var(--line);
+    background:rgba(4,5,14,.6); overflow:hidden; margin-top:10px}
+  .progress-track i{display:block; height:100%; border-radius:8px; width:25%;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));
+    box-shadow:0 0 12px rgba(0,229,255,.6); transition:width .35s ease}
+  .progress-dots{display:flex; gap:8px; justify-content:center; margin-top:12px}
+  .progress-dots i{width:9px; height:9px; border-radius:50%;
+    border:1.5px solid var(--line); background:transparent}
+  .progress-dots i.done{background:var(--cyan); border-color:var(--cyan);
+    box-shadow:0 0 9px rgba(0,229,255,.7)}
+  .progress-dots i.now{background:var(--gold); border-color:var(--gold);
+    box-shadow:0 0 11px rgba(255,196,0,.8); transform:scale(1.25)}
+  .step-panel{animation:stepIn .3s ease both; padding-top:18px}
+  @keyframes stepIn{from{opacity:0; transform:translateX(14px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.step-panel{animation:none}}
+  .step-icon{width:64px; height:64px; border-radius:20px; display:flex;
+    align-items:center; justify-content:center; color:var(--cyan);
+    border:1.5px solid rgba(0,229,255,.55); background:rgba(0,229,255,.08);
+    box-shadow:0 0 20px rgba(0,229,255,.3); margin-bottom:18px}
+  .step-icon svg{width:32px; height:32px}
+  .step-icon.gold{color:var(--gold); border-color:rgba(255,196,0,.6);
+    background:rgba(255,196,0,.08); box-shadow:0 0 20px rgba(255,196,0,.3)}
+  .step-icon.green{color:var(--green); border-color:rgba(46,255,168,.55);
+    background:rgba(46,255,168,.08); box-shadow:0 0 20px rgba(46,255,168,.3)}
+  .step-icon.magenta{color:var(--magenta); border-color:rgba(255,46,136,.55);
+    background:rgba(255,46,136,.08); box-shadow:0 0 20px rgba(255,46,136,.3)}
+  .big-q{font-family:"Orbitron",sans-serif; font-weight:700;
+    font-size:clamp(27px,6.5vw,40px); line-height:1.15; margin:0 0 10px; outline:none}
+  .big-q .accent{color:var(--cyan); text-shadow:0 0 14px rgba(0,229,255,.65)}
+  .step-sub{color:var(--muted); font-weight:600; font-size:18px; margin:0 0 8px}
+  .step-sub b{color:var(--ink)}
+  .benefits{list-style:none; margin:20px 0 4px; padding:0; display:grid; gap:12px}
+  .benefits li{display:flex; gap:13px; align-items:flex-start; font-weight:600; font-size:17px}
+  .benefits .b-ic{flex:none; width:40px; height:40px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--line); background:rgba(4,5,14,.5)}
+  .benefits .b-ic svg{width:21px; height:21px}
+  .benefits small{display:block; color:var(--muted); font-weight:600; font-size:15px}
+  .intro{margin:16px 0 0; border:1.5px solid rgba(0,229,255,.4); border-radius:16px;
+    padding:14px 16px; font-weight:600; font-size:17px;
+    background:linear-gradient(90deg,rgba(0,229,255,.1),rgba(255,46,136,.05))}
+  .intro b{color:var(--cyan)}
+  .creator{display:flex; align-items:center; gap:12px; margin:20px 0 0;
+    color:var(--muted); font-weight:600; font-size:15.5px}
+  .creator .mono{flex:none; width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Orbitron",sans-serif; font-weight:900; font-size:14px; color:var(--gold);
+    border:1.5px solid rgba(255,196,0,.6); background:rgba(255,196,0,.07);
+    box-shadow:0 0 14px rgba(255,196,0,.28)}
+  .creator b{color:var(--ink)}
+  .onboard .fld{font-size:15px; margin-top:18px}
+  .onboard input[type="date"]{min-height:60px; font-size:20px}
+  .onboard select{min-height:60px; font-size:18px; padding:10px 6px}
+  .onboard .week-row button{min-height:60px}
+  .step-nav{display:flex; gap:10px; margin-top:26px}
+  .step-nav .btn{min-height:56px; font-size:17px; border-radius:16px}
+  .step-nav .btn.primary{flex:1}
+  .step-nav .btn.back{flex:0 0 auto; padding-left:20px; padding-right:20px; color:var(--muted)}
+  .ready-seal{display:flex; align-items:center; gap:14px; margin-top:18px;
+    border:1.5px solid rgba(46,255,168,.5); border-radius:16px; padding:14px 16px;
+    background:linear-gradient(90deg,rgba(46,255,168,.12),rgba(46,255,168,.03));
+    font-weight:600}
+  .ready-seal b{color:var(--green)}
+  .onboard .setup-result{font-size:17.5px}
+  .tip-cards{display:grid; gap:12px; margin-top:20px}
+  .tip-card{display:flex; gap:14px; align-items:flex-start;
+    border:1.5px solid var(--line); border-radius:18px; padding:16px;
+    background:rgba(4,5,14,.5); font-weight:600; font-size:17px}
+  .tip-card .b-ic{flex:none; width:46px; height:46px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    border:1.5px solid currentColor; background:rgba(255,255,255,.04)}
+  .tip-card .b-ic svg{width:24px; height:24px}
+  .tip-card b{display:block; font-size:18px}
+  .tip-card small{display:block; color:var(--muted); font-weight:600; font-size:15.5px; margin-top:2px}
+  .main-tip{display:flex; align-items:center; gap:12px; margin-top:14px;
+    border:1.5px dashed rgba(255,196,0,.55); border-radius:16px; padding:11px 14px;
+    background:rgba(255,196,0,.06); font-weight:600; font-size:15.5px}
+  .main-tip b{color:var(--gold)}
+  .main-tip button{flex:none; color:var(--gold); background:none;
+    border:1.5px solid rgba(255,196,0,.55); border-radius:999px;
+    padding:5px 14px; font-weight:700; font-size:14.5px; min-height:38px}
+  .matrix-pick{display:grid; gap:12px; margin-top:20px}
+  .matrix-card{display:block; width:100%; text-align:left; border:1.5px solid var(--line);
+    border-radius:18px; padding:16px 18px; background:rgba(4,5,14,.5); font-weight:600}
+  .matrix-card:active{transform:scale(.99)}
+  .matrix-card .m-name{font-family:"Orbitron",sans-serif; font-weight:900;
+    font-size:26px; color:var(--cyan); text-shadow:0 0 12px rgba(0,229,255,.6)}
+  .matrix-card .m-weeks{color:var(--gold); font-weight:700; font-size:16px; margin-left:10px}
+  .matrix-card small{display:block; color:var(--muted); font-weight:600;
+    font-size:15.5px; margin-top:5px; line-height:1.4}
+  .matrix-card.active{border-color:var(--gold);
+    background:linear-gradient(90deg,rgba(255,196,0,.1),rgba(255,196,0,.03));
+    box-shadow:0 0 18px rgba(255,196,0,.3)}
+  .matrix-card.active .m-name{color:var(--gold); text-shadow:0 0 12px rgba(255,196,0,.6)}
+  .matrix-warn{margin:16px 0 0; border:1.5px solid rgba(255,196,0,.55); border-radius:14px;
+    background:rgba(255,196,0,.07); padding:11px 14px; font-weight:600; font-size:16px}
+  .matrix-warn b{color:var(--gold)}
+
+  .toast{position:fixed; left:50%;
+    bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px);
+    transform:translate(-50%,20px); z-index:50; opacity:0; pointer-events:none;
+    background:#11173d; border:1.5px solid var(--cyan); color:var(--ink); border-radius:999px;
+    padding:10px 20px; font-weight:700; font-size:15.5px; box-shadow:0 0 22px rgba(0,229,255,.4);
+    transition:all .25s; max-width:92vw; text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  footer{color:var(--muted); text-align:center; font-weight:600; font-size:14.5px; margin-top:26px}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Turn<span>Tron</span><small>BETA</small></div>
+    <button class="sound-btn" id="soundBtn" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+      <span id="soundLbl">Som</span>
+    </button>
+  </header>
+  <div class="today-row">
+    <p class="today-line" id="todayLine"></p>
+    <button class="config-btn hidden" id="configBtn" type="button">Configurar</button>
+  </div>
+  <div class="rule"></div>
+
+  <!-- Onboarding: primeiro configurar, um passo de cada vez;
+       o ecrã principal só aparece depois de entrar. -->
+  <section class="onboard hidden" id="onboarding" aria-label="Configuração inicial da escala">
+    <div class="card onboard-card">
+      <div class="onboard-top">
+        <span class="onboard-step-lbl" id="onboardStepLbl">Passo 1 de 6</span>
+        <button class="cancel-btn hidden" id="cancelOnboardBtn" type="button">Cancelar</button>
+      </div>
+      <div class="progress-track" aria-hidden="true"><i id="progressFill"></i></div>
+      <div class="progress-dots" id="progressDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="step-panel" data-step="1">
+        <div class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        </div>
+        <h2 class="big-q" id="welcomeTitle" tabindex="-1">A tua escala, <span class="accent">preenchida sozinha</span></h2>
+        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>204AO (40 semanas)</b> e <b>813SP (24 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
+        <p class="intro">Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.</p>
+        <ul class="benefits">
+          <li>
+            <span class="b-ic" style="color:var(--cyan)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
+            <span>Sem preencher dias à mão<small>Dizes a tua matriz, o dia e a semana em que estás; o resto da escala aparece sozinho, para trás e para a frente.</small></span>
+          </li>
+          <li>
+            <span class="b-ic" style="color:var(--gold)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+            <span>Trocas sem estragar a escala<small>Troca, folga, férias ou falta ficam só nesse dia — a matriz não mexe.</small></span>
+          </li>
+          <li>
+            <span class="b-ic" style="color:var(--green)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span>Letra e horário em cada dia<small>Vês logo a que horas entras e sais, semana a semana, no ciclo da tua matriz.</small></span>
+          </li>
+        </ul>
+        <p class="creator"><span class="mono" aria-hidden="true">VL</span><span>Criado por <b>Vitor Lima - OAE - Menzies Aviation</b></span></p>
+        <div class="step-nav">
+          <button class="btn primary" type="button" data-next>Vamos a isso</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="2">
+        <div class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1">Qual é a <span class="accent">tua matriz</span>?</h2>
+        <p class="step-sub">Escolhe a matriz da tua escala. É a partir dela que o calendário se preenche sozinho.</p>
+        <div class="matrix-pick" role="group" aria-label="Escolher a matriz">
+          <button type="button" class="matrix-card" data-matrix="204AO" aria-pressed="false">
+            <span class="m-name">204AO</span><span class="m-weeks">40 semanas</span>
+            <small>Códigos A–P + F1/F · horários variados de madrugada, manhã, tarde e noite.</small>
+          </button>
+          <button type="button" class="matrix-card" data-matrix="813SP" aria-pressed="false">
+            <span class="m-name">813SP</span><span class="m-weeks">24 semanas</span>
+            <small>A Manhã 06:00–15:00 · B Intermédio 11:00–19:30 · C Tarde 13:30–22:00 · F1/F folgas.</small>
+          </button>
+        </div>
+        <p class="matrix-warn hidden" id="matrixWarn" role="status"></p>
+        <div class="step-nav">
+          <button class="btn back" type="button" data-back>‹ Voltar</button>
+          <button class="btn primary" type="button" data-next>Continuar</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="3">
+        <div class="step-icon gold" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1">Que dia é <span class="accent">hoje</span>?</h2>
+        <p class="step-sub">Já vem preenchido com hoje. Se souberes melhor a semana de outro dia, podes mudar a data — serve qualquer dia.</p>
+        <label class="fld" for="refDate">O dia</label>
+        <input type="date" id="refDate">
+        <p class="fld-help">Na pergunta seguinte vais dizer em que semana da matriz estás neste dia.</p>
+        <div class="step-nav">
+          <button class="btn back" type="button" data-back>‹ Voltar</button>
+          <button class="btn primary" type="button" data-next>Continuar</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="4">
+        <div class="step-icon magenta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1">Em que <span class="accent">semana</span> da matriz estás?</h2>
+        <p class="step-sub" id="weekStepSub">Escolhe a semana e confere a pré-visualização: os códigos e as folgas têm de bater com os teus turnos dessa semana.</p>
+        <label class="fld" for="refWeek">Semana da matriz nesse dia</label>
+        <div class="week-row">
+          <button type="button" id="weekPrev" aria-label="Semana anterior">‹</button>
+          <select id="refWeek" aria-label="Semana da matriz"></select>
+          <button type="button" id="weekNext" aria-label="Semana seguinte">›</button>
+        </div>
+        <div class="week-preview" id="weekPreview" aria-label="Pré-visualização da semana escolhida, de segunda a domingo"></div>
+        <p class="fld-help">O dia que indicaste está assinalado a dourado. Não bate certo? Avança ou recua uma semana até as folgas coincidirem.</p>
+        <div class="step-nav">
+          <button class="btn back" type="button" data-back>‹ Voltar</button>
+          <button class="btn primary" type="button" data-next>É esta semana</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="5">
+        <div class="step-icon green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1">A tua escala está <span class="accent">pronta</span></h2>
+        <p class="step-sub" id="readySub">Confere o resumo. Falta só um ecrã rápido de dicas e entras no calendário já preenchido.</p>
+        <p class="setup-result" id="setupResult" role="status" aria-live="polite"></p>
+        <div class="ready-seal">
+          <span><b>Sem stress:</b> se a semana estiver errada, podes corrigir depois em <b>Configurar</b> — as trocas, folgas, férias e faltas que registares ficam guardadas.</span>
+        </div>
+        <div class="step-nav">
+          <button class="btn back" type="button" data-back>‹ Voltar</button>
+          <button class="btn primary" type="button" data-next>Continuar</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="6">
+        <div class="step-icon gold" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1">Três dicas <span class="accent">rápidas</span></h2>
+        <p class="step-sub">É só isto que precisas de saber para teres controlo total da tua escala:</p>
+        <div class="tip-cards">
+          <div class="tip-card">
+            <span class="b-ic" style="color:var(--gold)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5m0-6.5a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v7"/><path d="M18 12a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1.8a7 7 0 0 1-5.5-2.7L3.6 15a1.6 1.6 0 0 1 2.4-2L9 16"/></svg></span>
+            <span><b>Toca num dia para o editar</b><small>Houve troca, folga, férias ou falta? Toca nesse dia no calendário e escolhe — muda só esse dia, sem mexer na escala montada.</small></span>
+          </div>
+          <div class="tip-card">
+            <span class="b-ic" style="color:var(--green)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+            <span><b>«Repor escala» volta ao original</b><small>Enganaste-te ou a troca caiu? No mesmo dia, repões e ele volta ao turno da matriz.</small></span>
+          </div>
+          <div class="tip-card">
+            <span class="b-ic" style="color:var(--cyan)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7-7 7"/><path d="m13 5 7 7-7 7"/></svg></span>
+            <span><b>A semana avança sozinha</b><small id="tipCycle">Não tens de voltar a configurar nada: o ciclo da tua matriz anda por si. Só usa <b>Configurar</b> se a semana ou a matriz estiverem erradas.</small></span>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn back" type="button" data-back>‹ Voltar</button>
+          <button class="btn primary" id="applyBtn" type="button">Percebi, vamos a isso</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="appMain" class="hidden">
+
+  <section class="card hero" aria-label="Onde estás na tua matriz">
+    <div class="hero-head">
+      <span class="k" id="heroKicker">Matriz · hoje</span>
+      <span class="pill" id="weekPill" style="color:var(--gold)"><span class="dot"></span><span id="weekPillTxt">Semana —</span></span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-code" id="heroCode">—</div>
+      <div>
+        <div class="hero-what" id="heroWhat">—</div>
+        <div class="sub" id="heroSub" style="color:var(--muted);font-weight:600"></div>
+      </div>
+    </div>
+    <p class="hero-detail" id="heroDetail"></p>
+    <div class="cycle-bar" aria-hidden="true"><i id="cycleBarFill" style="width:0%"></i></div>
+  </section>
+
+
+  <div class="main-tip hidden" id="mainTip" role="note">
+    <span><b>Dica:</b> toca num dia do calendário para registar troca, folga, férias ou falta — muda só esse dia, a escala fica intacta.</span>
+    <button type="button" id="mainTipBtn">Entendi</button>
+  </div>
+
+  <div class="next-grid">
+    <section class="card next" aria-label="Próximo turno">
+      <div class="k">Próximo turno</div>
+      <div class="v" id="nextShiftV">—</div>
+      <div class="s" id="nextShiftS"></div>
+    </section>
+    <section class="card next" aria-label="Próxima folga">
+      <div class="k">Próxima folga</div>
+      <div class="v" id="nextOffV" style="color:var(--green);text-shadow:0 0 12px rgba(46,255,168,.55)">—</div>
+      <div class="s" id="nextOffS"></div>
+    </section>
+  </div>
+
+  <div class="cal-head">
+    <h2 id="monthTitle"></h2>
+    <div class="nav">
+      <button id="prevBtn" aria-label="Mês anterior">‹</button>
+      <button class="hoje" id="todayBtn">Hoje</button>
+      <button id="nextBtn" aria-label="Mês seguinte">›</button>
+    </div>
+  </div>
+  <div class="dow" aria-hidden="true"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div>
+  <div class="grid" id="grid"></div>
+  <div class="day-detail" id="dayDetail" role="status" aria-live="polite"></div>
+  <div class="legend" id="legend"></div>
+  <p class="hint">Cada dia mostra a letra da matriz e o horário do turno — entrada em cima, saída em baixo. <b style="color:var(--gold)">Toca num dia para registar troca, folga, férias ou falta sem mexer na escala montada</b> — a exceção fica só nesse dia, marcada com ⇄, e podes repor o dia quando quiseres.</p>
+
+  <section class="card" aria-label="Resumo do mês">
+    <h3 id="sumTitle">Resumo do mês</h3>
+    <div class="sum-grid">
+      <div class="stat"><div class="v" style="color:var(--cyan)" id="stWork">0</div><div class="k">Turnos</div></div>
+      <div class="stat"><div class="v" style="color:var(--green)" id="stFolga">0</div><div class="k">Folgas</div></div>
+      <div class="stat"><div class="v" id="stHours">0h</div><div class="k">Horas de turno</div></div>
+      <div class="stat"><div class="v" style="color:var(--gold)" id="stWeeks">—</div><div class="k">Semanas no mês</div></div>
+    </div>
+    <p class="sum-ex" id="sumEx"></p>
+    <div class="btn-row">
+      <button class="btn ghost-cyan" id="shareImgBtn" type="button">Guardar imagem do mês (PNG)</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Descodificação e matriz completa">
+    <details class="codes">
+      <summary id="codesSummary">Descodificação dos códigos</summary>
+      <div class="codes-grid" id="codesGrid"></div>
+    </details>
+    <details class="codes">
+      <summary id="matrixSummary">Matriz completa</summary>
+      <div class="matrix-scroll" id="matrixGrid"></div>
+      <p class="hint" id="matrixHint">A linha dourada é a semana em que estás hoje.</p>
+    </details>
+  </section>
+
+  <footer>TurnTron Beta · <span id="footerMatrix">matriz</span> · a tua indicação e as exceções ficam neste aparelho<br>Criado por Vitor Lima - OAE - Menzies Aviation</footer>
+  </div><!-- /appMain -->
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Matrizes Menzies: 204AO (40 semanas, códigos A-P + F1/F) e
+     813SP (24 semanas, A Manhã / B Intermédio / C Tarde + F1/F),
+     grelhas de segunda a domingo tal como nos documentos.
+     Cada tester escolhe a sua no onboarding; quem já tinha a 204AO
+     configurada mantém matriz, âncora e exceções ao atualizar. */
+  var MATRICES = {
+    "204AO": {
+      name: "204AO",
+      codesLabel: "A–P, F1, F",
+      codes: {
+    A:{start:"04:00",end:"13:00"}, B:{start:"05:00",end:"14:00"},
+    C:{start:"05:00",end:"11:00"}, D:{start:"06:00",end:"15:00"},
+    E:{start:"06:30",end:"15:30"}, G:{start:"07:30",end:"16:00"},
+    H:{start:"10:30",end:"16:00"}, I:{start:"13:00",end:"21:30"},
+    J:{start:"13:00",end:"22:00"}, K:{start:"14:00",end:"22:30"},
+    L:{start:"14:30",end:"23:30"}, M:{start:"15:30",end:"00:00"},
+    N:{start:"15:00",end:"00:00"}, O:{start:"16:00",end:"00:30"},
+    P:{start:"18:00",end:"23:30"},
+    F1:{folga:"Folga complementar"}, F:{folga:"Folga semanal"}
+  },
+      grid: [
+    ["F1","F","H","H","F","L","L"],   /* 1 */
+    ["K","K","K","F1","F","D","D"],   /* 2 */
+    ["D","D","D","F1","F","B","B"],   /* 3 */
+    ["B","B","C","F1","F","O","O"],   /* 4 */
+    ["O","I","I","F1","F","C","C"],   /* 5 */
+    ["F","H","G","G","G","F1","F"],   /* 6 */
+    ["J","J","J","F","O","O","O"],    /* 7 */
+    ["O","O","F1","F","D","D","D"],   /* 8 */
+    ["D","D","F1","F","B","B","B"],   /* 9 */
+    ["B","B","F1","F","K","J","J"],   /* 10 */
+    ["J","F1","F","E","E","E","D"],   /* 11 */
+    ["D","F1","F","M","M","M","M"],   /* 12 */
+    ["N","F1","F","J","J","J","F"],   /* 13 */
+    ["J","J","J","O","O","F1","F"],   /* 14 */
+    ["D","D","D","D","D","F1","F"],   /* 15 */
+    ["H","H","F","N","N","N","N"],    /* 16 */
+    ["N","F1","F","B","B","B","B"],   /* 17 */
+    ["B","F1","F","G","G","G","G"],   /* 18 */
+    ["G","F1","F","O","O","O","O"],   /* 19 */
+    ["F1","F","B","B","B","B","B"],   /* 20 */
+    ["F1","F","M","M","M","M","K"],   /* 21 */
+    ["F1","F","B","B","B","B","F1"],  /* 22 */
+    ["F","N","N","N","N","K","F1"],   /* 23 */
+    ["F","J","J","J","J","J","F1"],   /* 24 */
+    ["F","A","A","A","A","F1","F"],   /* 25 */
+    ["O","O","O","O","F1","F","G"],   /* 26 */
+    ["G","G","G","G","F1","F","J"],   /* 27 */
+    ["J","J","J","J","F1","F","E"],   /* 28 */
+    ["E","E","E","F1","F","N","N"],   /* 29 */
+    ["N","N","N","F1","F","J","J"],   /* 30 */
+    ["N","N","N","F1","F","D","D"],   /* 31 */
+    ["D","D","D","F1","F","A","A"],   /* 32 */
+    ["A","A","F1","F","H","H","H"],   /* 33 */
+    ["F","L","L","J","J","J","F1"],   /* 34 */
+    ["F","B","B","B","B","F1","F"],   /* 35 */
+    ["P","P","P","P","P","F1","F"],   /* 36 */
+    ["M","M","F","K","N","N","N"],    /* 37 */
+    ["N","F1","F","D","G","G","G"],   /* 38 */
+    ["F1","F","O","O","J","J","J"],   /* 39 */
+    ["F1","F","A","A","A","A","A"]    /* 40 */
+  ]
+    },
+    "813SP": {
+      name: "813SP",
+      codesLabel: "A, B, C, F1, F",
+      codes: {
+        A:{start:"06:00",end:"15:00",nome:"Turno da manhã"},
+        B:{start:"11:00",end:"19:30",nome:"Turno intermédio"},
+        C:{start:"13:30",end:"22:00",nome:"Turno da tarde"},
+        F1:{folga:"Folga complementar"}, F:{folga:"Folga semanal"}
+      },
+      grid: [
+        ["A","A","A","A","A","F1","F"],   /* 1 */
+        ["C","C","C","C","F1","F","A"],   /* 2 */
+        ["A","A","A","F1","F","C","C"],   /* 3 */
+        ["C","C","C","F1","F","A","A"],   /* 4 */
+        ["A","A","F1","F","C","C","C"],   /* 5 */
+        ["C","C","F1","F","A","A","A"],   /* 6 */
+        ["A","F1","F","C","C","C","C"],   /* 7 */
+        ["C","F1","F","A","A","A","A"],   /* 8 */
+        ["F1","F","C","C","C","C","C"],   /* 9 */
+        ["F1","F","A","A","A","A","F1"],  /* 10 */
+        ["F","C","C","C","C","F1","F"],   /* 11 */
+        ["A","A","A","A","A","F1","F"],   /* 12 */
+        ["C","C","C","C","F1","F","A"],   /* 13 */
+        ["A","A","A","A","F1","F","C"],   /* 14 */
+        ["C","C","C","F1","F","A","A"],   /* 15 */
+        ["A","A","A","F1","F","B","C"],   /* 16 */
+        ["C","C","F1","F","A","A","A"],   /* 17 */
+        ["A","A","F1","F","C","C","C"],   /* 18 */
+        ["C","F1","F","A","A","A","A"],   /* 19 */
+        ["A","F1","F","C","C","C","C"],   /* 20 */
+        ["F1","F","A","A","A","A","A"],   /* 21 */
+        ["F1","F","C","C","C","C","F1"],  /* 22 */
+        ["F","A","A","A","A","A","F1"],   /* 23 */
+        ["F","C","C","C","C","F1","F"]    /* 24 */
+      ]
+    }
+  };
+  var matrixId = "204AO";       /* matriz em uso (pré-visualização incluída) */
+  var savedMatrixId = null;     /* matriz da última configuração guardada */
+  var CODES = MATRICES[matrixId].codes;
+  var GRID = MATRICES[matrixId].grid;
+  var WEEKS = GRID.length;
+  function setMatrix(id){
+    if (!MATRICES[id]) id = "204AO";
+    matrixId = id;
+    CODES = MATRICES[id].codes;
+    GRID = MATRICES[id].grid;
+    WEEKS = GRID.length;
+  }
+  /* Definição de um código: a da matriz atual; uma troca registada na
+     outra matriz (código que aqui não existe) mantém o horário dela. */
+  function defOf(code){
+    if (CODES[code]) return CODES[code];
+    var ids = Object.keys(MATRICES);
+    for (var i=0; i<ids.length; i++)
+      if (MATRICES[ids[i]].codes[code]) return MATRICES[ids[i]].codes[code];
+    return {folga:"Folga"};
+  }
+  var STORE_KEY = "turntron-204ao-v1";
+
+  /* ---------- estado guardado: indicação dia/semana + som + exceções ----------
+     As exceções (trocas/folga/férias/falta) vivem por data, por cima da
+     matriz: não alteram a grelha nem a âncora, e ficam nas datas marcadas
+     mesmo que a semana indicada mude. */
+  var saved = null, exceptions = {};
+  try {
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if (raw){
+      var p = JSON.parse(raw);
+      if (p && typeof p === "object"){
+        saved = {
+          anchor: /^\d{4}-\d{2}-\d{2}$/.test(p.anchor||"") ? p.anchor : null,
+          /* quem configurou antes de haver escolha fica na 204AO */
+          matrix: MATRICES[p.matrix] ? p.matrix : "204AO",
+          sound: p.sound !== false,
+          tipViews: +p.tipViews || 0,
+          tipDismissed: p.tipDismissed === true
+        };
+        if (p.exceptions && typeof p.exceptions === "object"){
+          Object.keys(p.exceptions).forEach(function(k){
+            var ex = p.exceptions[k];
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !ex) return;
+            if (ex.type === "troca" && defOf(ex.code).start)
+              exceptions[k] = {type:"troca", code:ex.code};
+            else if (ex.type === "folga" || ex.type === "ferias" || ex.type === "falta")
+              exceptions[k] = {type:ex.type};
+          });
+        }
+      }
+    }
+  } catch(e){}
+  var soundOn = saved ? saved.sound : true;
+  var tipViews = saved ? saved.tipViews : 0; /* dica no principal: primeiras utilizações */
+  var tipDismissed = saved ? saved.tipDismissed : false;
+  var confirmed = !!(saved && saved.anchor); /* já indicou a semana alguma vez */
+  if (saved) setMatrix(saved.matrix);
+  if (confirmed) savedMatrixId = matrixId;
+
+  /* ---------- datas ---------- */
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d,n){ var x=startOfDay(d); x.setDate(x.getDate()+n); return x; }
+  function iso(d){
+    var m=d.getMonth()+1, n=d.getDate();
+    return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(n<10?"0":"")+n;
+  }
+  function parseISO(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function mondayOf(d){ return addDays(d, -((startOfDay(d).getDay()+6)%7)); }
+  var fmtDay  = new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+  var fmtFull = new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var fmtShort= new Intl.DateTimeFormat("pt-PT",{weekday:"short",day:"numeric",month:"short"});
+  var fmtMonth= new Intl.DateTimeFormat("pt-PT",{month:"long",year:"numeric"});
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function relLabel(d){
+    var diff = Math.round((startOfDay(d)-startOfDay(new Date()))/86400000);
+    if (diff===0) return "hoje";
+    if (diff===1) return "amanhã";
+    if (diff>1) return "daqui a "+diff+" dias";
+    if (diff===-1) return "ontem";
+    return "há "+(-diff)+" dias";
+  }
+
+  /* ---------- núcleo: âncora = segunda-feira da semana 1 ---------- */
+  var anchor = confirmed ? parseISO(saved.anchor) : null; /* Date */
+  function cellOf(d){
+    var total = WEEKS*7;
+    var diff = Math.round((startOfDay(d)-anchor)/86400000);
+    var pos = ((diff % total)+total)%total;
+    var week = Math.floor(pos/7)+1, wd = pos%7;
+    return {code:GRID[week-1][wd], week:week, weekday:wd,
+            monday:addDays(d,-wd), cycleStart:addDays(d,-pos),
+            cycleEnd:addDays(d,total-1-pos)};
+  }
+  function kindOf(code){
+    var def = defOf(code);
+    if (def.folga) return "folga";
+    var h = +def.start.slice(0,2);
+    if (h < 10) return "manha";
+    if (h < 13) return "inter";
+    return "tarde";
+  }
+  var KIND = {
+    manha:{nome:"Turno da manhã", cor:"var(--cyan)", hex:"#00e5ff"},
+    inter:{nome:"Turno intermédio", cor:"var(--violet)", hex:"#9d6bff"},
+    tarde:{nome:"Turno da tarde/noite", cor:"var(--magenta)", hex:"#ff2e88"},
+    folga:{nome:"Folga", cor:"var(--green)", hex:"#2effa8"},
+    ferias:{nome:"Férias", cor:"var(--gold)", hex:"#ffc400"},
+    falta:{nome:"Falta", cor:"#ff6b6b", hex:"#ff6b6b"}
+  };
+  function hoursOf(code){
+    var def = defOf(code);
+    if (def.folga) return 0;
+    function mins(t){ return (+t.slice(0,2))*60 + (+t.slice(3,5)); }
+    var d = mins(def.end)-mins(def.start);
+    if (d <= 0) d += 1440;
+    return d/60;
+  }
+  function describe(code){
+    var def = defOf(code);
+    return def.folga ? def.folga : def.start+"–"+def.end;
+  }
+  /* horário dentro da célula: entrada em destaque, saída por baixo */
+  function timeHtml(code){
+    var def = defOf(code);
+    if (def.folga) return '<span class="h">folga</span>';
+    return '<span class="h"><b>'+def.start+'</b><span>–'+def.end+'</span></span>';
+  }
+  /* ---------- dia efetivo: matriz + exceção desse dia, se houver ---------- */
+  var EX_LABEL = {folga:"Folga", ferias:"Férias", falta:"Falta"};
+  function exName(ex){
+    return ex.type === "troca"
+      ? "Troca para "+ex.code+" ("+describe(ex.code)+")"
+      : EX_LABEL[ex.type];
+  }
+  function effOf(d){
+    var base = cellOf(d), ex = exceptions[iso(d)] || null;
+    if (!ex) return {base:base, ex:null, code:base.code, label:base.code,
+      kind:kindOf(base.code), work:!CODES[base.code].folga, desc:describe(base.code)};
+    if (ex.type === "troca") return {base:base, ex:ex, code:ex.code, label:ex.code,
+      kind:kindOf(ex.code), work:true, desc:describe(ex.code)};
+    if (ex.type === "folga") return {base:base, ex:ex, code:"F", label:"F",
+      kind:"folga", work:false, desc:"Folga"};
+    if (ex.type === "ferias") return {base:base, ex:ex, code:null, label:"FÉRIAS",
+      kind:"ferias", work:false, desc:"Férias"};
+    return {base:base, ex:ex, code:null, label:"FALTA",
+      kind:"falta", work:false, desc:"Falta"};
+  }
+  function timeHtmlEff(e){
+    if (e.work) return timeHtml(e.code);
+    return '<span class="h">'+(e.ex ? e.desc.toLowerCase() : "folga")+'</span>';
+  }
+  function persist(){
+    try {
+      /* durante o assistente, a pré-visualização não se guarda:
+         vale a configuração anterior até confirmar no passo final */
+      var previewing = onboardOpen && onboardSnapshot;
+      var obj = {sound:soundOn, exceptions:exceptions,
+        matrix: previewing ? onboardSnapshot.matrixId : matrixId,
+        tipViews:tipViews, tipDismissed:tipDismissed};
+      if (previewing){
+        if (onboardSnapshot.anchorISO) obj.anchor = onboardSnapshot.anchorISO;
+      } else if (confirmed) obj.anchor = iso(anchor);
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+    } catch(e){}
+  }
+
+  /* ---------- som (game, como nas outras Tron) ---------- */
+  var actx = null;
+  function beep(freq, dur, type, vol, delay){
+    if (!soundOn) return;
+    try {
+      if (!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var t = actx.currentTime + (delay||0);
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type||"square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol||0.04, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+(dur||0.09));
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t+(dur||0.09)+0.02);
+    } catch(e){}
+  }
+  function sndTap(){ beep(880,0.06,"square",0.03); }
+  function sndNav(){ beep(660,0.06,"square",0.03); beep(990,0.07,"square",0.03,0.06); }
+  function sndOk(){ [523,659,784,1046].forEach(function(f,i){ beep(f,0.11,"square",0.04,i*0.08); }); }
+
+  /* ---------- elementos ---------- */
+  function $(id){ return document.getElementById(id); }
+  var refDateEl=$("refDate"), refWeekEl=$("refWeek");
+  var view = startOfDay(new Date()); view.setDate(1);
+  var selected = null; /* iso do dia tocado */
+  var trocaOpen = false; /* seletor de letra da troca aberto no detalhe */
+  var onboardOpen = false, onboardStep = 1, onboardSnapshot = null;
+
+  function buildWeekOptions(keepWeek){
+    refWeekEl.innerHTML = "";
+    for (var w=1; w<=WEEKS; w++){
+      var op=document.createElement("option");
+      op.value=w; op.textContent="Semana "+w+" de "+WEEKS;
+      refWeekEl.appendChild(op);
+    }
+    refWeekEl.setAttribute("aria-label",
+      "Semana da matriz "+matrixId+", de 1 a "+WEEKS);
+    refWeekEl.value = String(Math.min(WEEKS, Math.max(1, keepWeek||1)));
+  }
+  buildWeekOptions(1);
+
+  /* Sem indicação guardada: pré-visualização com hoje na semana 1,
+     para se ver logo a escala; só fica guardado ao confirmar. */
+  if (!anchor){
+    anchor = mondayOf(new Date());
+    refDateEl.value = iso(new Date());
+    refWeekEl.value = "1";
+  } else {
+    refDateEl.value = iso(new Date());
+    refWeekEl.value = String(cellOf(new Date()).week);
+  }
+
+  function applyInputs(save, announce){
+    var d = refDateEl.value ? parseISO(refDateEl.value) : new Date();
+    var week = Math.min(WEEKS, Math.max(1, +refWeekEl.value||1));
+    anchor = addDays(mondayOf(d), -(week-1)*7);
+    if (save){ confirmed = true; savedMatrixId = matrixId; persist(); }
+    render();
+    if (announce) toast("Escala preenchida: "+cap(fmtShort.format(d))+
+      " está na semana "+week+" de "+WEEKS);
+  }
+
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- render ---------- */
+  function renderMatrixLabels(){
+    $("heroKicker").textContent = "Matriz "+matrixId+" · hoje";
+    $("codesSummary").textContent = "Descodificação dos códigos ("+
+      MATRICES[matrixId].codesLabel+")";
+    $("matrixSummary").textContent = "Matriz "+matrixId+" completa ("+
+      WEEKS+" semanas)";
+    $("matrixHint").textContent = "A linha dourada é a semana em que estás "+
+      "hoje. Depois da semana "+WEEKS+", o ciclo recomeça na semana 1.";
+    $("footerMatrix").textContent = "matriz "+matrixId;
+    $("weekStepSub").innerHTML = "Na matriz <b>"+matrixId+"</b>, escolhe de "+
+      "<b>1 a "+WEEKS+"</b> e confere a pré-visualização: os códigos e as "+
+      "folgas têm de bater com os teus turnos dessa semana.";
+    $("readySub").textContent = "Confere o resumo. Falta só um ecrã rápido "+
+      "de dicas e entras no calendário já preenchido, com o ciclo de "+
+      WEEKS+" semanas da matriz "+matrixId+" a repetir.";
+    $("tipCycle").innerHTML = "Não tens de voltar a configurar nada: o "+
+      "ciclo de "+WEEKS+" semanas anda por si. Só usa <b>Configurar</b> "+
+      "se a matriz ou a semana indicada estiverem erradas.";
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".matrix-card"), function(card){
+        var active = card.getAttribute("data-matrix") === matrixId;
+        card.classList.toggle("active", active);
+        card.setAttribute("aria-pressed", String(active));
+      });
+    var warn = $("matrixWarn");
+    var switched = onboardOpen && savedMatrixId && matrixId !== savedMatrixId;
+    warn.classList.toggle("hidden", !switched);
+    if (switched) warn.innerHTML = "<b>Trocaste de matriz</b> ("+
+      savedMatrixId+" → "+matrixId+"): indica outra vez a semana em que "+
+      "estás nos passos seguintes. As trocas, folgas, férias e faltas "+
+      "registadas ficam guardadas.";
+  }
+
+  function render(){
+    var today = startOfDay(new Date());
+    $("todayLine").textContent = cap(fmtFull.format(today));
+    renderMatrixLabels();
+    renderHero(today);
+    renderSetup();
+    renderNext(today);
+    renderCalendar(today);
+    renderDayDetail();
+    renderSummary();
+    renderCodes();
+    renderMatrix(today);
+    $("applyBtn").textContent = "Percebi, vamos a isso";
+    $("mainTip").classList.toggle("hidden",
+      onboardOpen || tipDismissed || tipViews >= 3);
+  }
+
+  function renderHero(today){
+    var e = effOf(today), c = e.base, kind = e.kind;
+    var codeEl = $("heroCode");
+    codeEl.textContent = e.label;
+    codeEl.className = "hero-code" + (kind==="manha" ? "" : " "+kind) +
+      (e.label.length > 2 ? " long" : "");
+    $("heroWhat").textContent = e.work
+      ? (defOf(e.code).nome || KIND[kind].nome)
+      : (e.ex ? EX_LABEL[e.ex.type] : CODES[c.code].folga);
+    $("heroSub").textContent = e.work
+      ? "Hoje · "+e.desc+(e.ex ? " · ⇄ troca" : "")
+      : (e.ex ? "⇄ "+exName(e.ex)+" registada hoje" : "Sem turno hoje");
+    $("weekPillTxt").textContent = "Semana "+c.week+" de "+WEEKS;
+    $("heroDetail").innerHTML =
+      "Estás na <b>semana "+c.week+" de "+WEEKS+"</b> da matriz "+matrixId+". " +
+      "Esta semana começou na <b>segunda-feira, "+fmtShort.format(c.monday)+"</b>; " +
+      "o ciclo atual vai de <b>"+fmtShort.format(c.cycleStart)+"</b> a <b>"+
+      fmtShort.format(c.cycleEnd)+"</b>, e depois recomeça na semana 1." +
+      (e.ex ? " Hoje tens uma <b>exceção</b> registada ("+exName(e.ex)+
+        ") — na matriz era <b>"+c.code+"</b> ("+describe(c.code)+
+        "); a escala montada não muda." : "") +
+      (confirmed ? "" : " <b>Pré-visualização</b> — confirma a tua semana na configuração.");
+    $("cycleBarFill").style.width = Math.round(c.week/WEEKS*100)+"%";
+  }
+
+  function renderSetup(){
+    var d = refDateEl.value ? parseISO(refDateEl.value) : new Date();
+    var week = Math.min(WEEKS, Math.max(1, +refWeekEl.value||1));
+    var monday = mondayOf(d), refWd = (startOfDay(d).getDay()+6)%7;
+    var dowNames = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+    var html = "";
+    GRID[week-1].forEach(function(code, wd){
+      var kind = kindOf(code);
+      html += '<div class="wp'+(wd===refWd?" ref":"")+'">' +
+        '<div class="d">'+dowNames[wd]+'</div>' +
+        '<div class="c" style="color:'+KIND[kind].cor+'">'+code+'</div>' +
+        timeHtml(code)+'</div>';
+    });
+    $("weekPreview").innerHTML = html;
+    var c = cellOf(d);
+    $("setupResult").innerHTML =
+      "Com esta indicação: <b>"+cap(fmtDay.format(d))+"</b> é <b>"+c.code+
+      "</b> ("+describe(c.code)+"), na <b>semana "+week+" de "+WEEKS+"</b>, " +
+      "que começou na segunda-feira, <b>"+fmtShort.format(monday)+"</b>. " +
+      "Todo o calendário fica preenchido a partir daqui.";
+  }
+
+  function renderNext(today){
+    var shift=null, off=null;
+    for (var i=0; i<WEEKS*7+366 && (!shift || !off); i++){
+      var d = addDays(today,i), e = effOf(d);
+      if (!shift && e.work) shift={d:d,e:e};
+      if (!off && !e.work && e.kind !== "falta") off={d:d,e:e};
+    }
+    if (shift){
+      $("nextShiftV").textContent = shift.e.label+" · "+shift.e.desc+
+        (shift.e.ex ? " ⇄" : "");
+      $("nextShiftV").style.color = KIND[shift.e.kind].cor;
+      $("nextShiftS").textContent = cap(fmtShort.format(shift.d))+" ("+
+        relLabel(shift.d)+") · semana "+shift.e.base.week+
+        (shift.e.ex ? " · exceção (matriz: "+shift.e.base.code+")" : "");
+    }
+    if (off){
+      $("nextOffV").textContent = off.e.label+" · "+off.e.desc+
+        (off.e.ex ? " ⇄" : "");
+      $("nextOffV").style.color = KIND[off.e.kind].cor;
+      $("nextOffS").textContent = cap(fmtShort.format(off.d))+" ("+
+        relLabel(off.d)+") · semana "+off.e.base.week+
+        (off.e.ex ? " · exceção (matriz: "+off.e.base.code+")" : "");
+    }
+  }
+
+  function renderCalendar(today){
+    $("monthTitle").textContent = cap(fmtMonth.format(view));
+    var first = new Date(view.getFullYear(), view.getMonth(), 1);
+    var start = mondayOf(first);
+    var html = "";
+    for (var i=0; i<42; i++){
+      var d = addDays(start,i), e = effOf(d), c = e.base;
+      var cls = "day "+e.kind +
+        (e.ex ? " has-ex" : "") +
+        (d.getMonth()!==view.getMonth() ? " out" : "") +
+        (iso(d)===iso(today) ? " today" : "") +
+        (selected===iso(d) ? " sel" : "");
+      var aria = cap(fmtDay.format(d)) + (e.ex
+        ? ", exceção: "+exName(e.ex)+", na matriz "+c.code+" ("+describe(c.code)+")"
+        : ", código "+c.code+", "+describe(c.code)) +
+        ", semana "+c.week+" de "+WEEKS;
+      html += '<button type="button" class="'+cls+'" data-date="'+iso(d)+'" ' +
+        'aria-label="'+aria+'">' +
+        (e.ex ? '<span class="ex-mark" aria-hidden="true">⇄</span>' : "") +
+        '<span class="n">'+d.getDate()+'</span>' +
+        '<span class="t'+(e.label.length>2?" long":"")+'">'+e.label+'</span>' +
+        timeHtmlEff(e) +
+        '</button>';
+    }
+    $("grid").innerHTML = html;
+    Array.prototype.forEach.call($("grid").children, function(btn){
+      btn.addEventListener("click", function(){
+        sndTap();
+        selected = btn.getAttribute("data-date");
+        var ex = exceptions[selected];
+        trocaOpen = !!(ex && ex.type === "troca");
+        render();
+        $("dayDetail").scrollIntoView({behavior:"smooth", block:"nearest"});
+      });
+    });
+    $("legend").innerHTML = ["manha","inter","tarde","folga"].map(function(k){
+      return '<span style="color:'+KIND[k].cor+'"><span class="sw"></span>'+
+        '<span style="color:var(--muted)">'+KIND[k].nome+'</span></span>';
+    }).join("") +
+      '<span style="color:var(--gold)"><span aria-hidden="true">⇄</span>'+
+      '<span style="color:var(--muted)">Exceção registada (troca/folga/férias/falta)</span></span>';
+  }
+
+  /* ---------- detalhe/editor do dia tocado: exceções sem mexer na escala ---------- */
+  function setException(ex){
+    if (!selected) return;
+    var d = parseISO(selected);
+    if (ex) exceptions[selected] = ex; else delete exceptions[selected];
+    trocaOpen = !!(ex && ex.type === "troca");
+    persist(); sndOk(); render();
+    toast(ex
+      ? "⇄ "+exName(ex)+" guardada · "+cap(fmtShort.format(d))+
+        " (a escala montada não muda)"
+      : "Dia reposto para a escala da matriz · "+cap(fmtShort.format(d)));
+  }
+  function renderDayDetail(){
+    var box = $("dayDetail");
+    if (!selected){ box.innerHTML = ""; return; }
+    var d = parseISO(selected), e = effOf(d), c = e.base;
+    var state = e.ex
+      ? '<div class="ex-state">⇄ <b>Exceção registada: '+exName(e.ex)+'.</b> ' +
+        'Na matriz era <b>'+c.code+'</b> ('+describe(c.code)+
+        ') — a escala montada não muda. Podes trocar a exceção ou repor o dia.</div>'
+      : '<div class="ex-state">Na matriz: <b>'+c.code+'</b> ('+describe(c.code)+
+        '). Houve troca? Regista a exceção só para este dia, sem mexer na escala:</div>';
+    function actBtn(act, label, active, extra){
+      return '<button type="button" class="btn'+(active?" active":"")+
+        (extra?" "+extra:"")+'" data-act="'+act+'" aria-pressed="'+!!active+'">'+
+        label+'</button>';
+    }
+    var actions = '<div class="ex-actions">' +
+      actBtn("troca", "⇄ Troca de turno", e.ex && e.ex.type==="troca") +
+      actBtn("folga", "Folga", e.ex && e.ex.type==="folga") +
+      actBtn("ferias", "Férias", e.ex && e.ex.type==="ferias") +
+      actBtn("falta", "Falta", e.ex && e.ex.type==="falta") +
+      (e.ex ? actBtn("repor", "Repor escala", false, "repor") : "") +
+      '</div>';
+    var picker = "";
+    if (trocaOpen){
+      picker = '<p class="fld-help" style="margin-top:12px">Escolhe a letra do ' +
+        'turno trocado (horário da descodificação '+matrixId+'):</p>' +
+        '<div class="code-picker">' +
+        Object.keys(CODES).filter(function(code){ return !CODES[code].folga; })
+        .map(function(code){
+          var active = e.ex && e.ex.type==="troca" && e.ex.code===code;
+          return '<button type="button" class="code-pick'+(active?" active":"")+
+            '" data-code="'+code+'" aria-pressed="'+!!active+'" '+
+            'aria-label="Trocar para '+code+', '+describe(code)+'">' +
+            '<span class="c" style="color:'+KIND[kindOf(code)].cor+'">'+code+'</span>' +
+            '<span class="h">'+describe(code)+'</span></button>';
+        }).join("") + '</div>';
+    }
+    box.innerHTML =
+      "<b>"+cap(fmtFull.format(d))+"</b> · semana "+c.week+" de "+WEEKS+
+      " da matriz (começou na segunda-feira, "+fmtShort.format(c.monday)+")" +
+      state + actions + picker;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-act]"), function(btn){
+      btn.addEventListener("click", function(){
+        var act = btn.getAttribute("data-act");
+        if (act === "troca"){ trocaOpen = !trocaOpen; sndTap(); renderDayDetail(); }
+        else if (act === "repor") setException(null);
+        else setException({type:act});
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-code]"), function(btn){
+      btn.addEventListener("click", function(){
+        setException({type:"troca", code:btn.getAttribute("data-code")});
+      });
+    });
+  }
+
+  function renderSummary(){
+    $("sumTitle").textContent = "Resumo de "+fmtMonth.format(view);
+    var work=0, folga=0, hours=0, weekSeq=[];
+    var exCount={troca:0, folga:0, ferias:0, falta:0};
+    var daysInMonth = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+    for (var n=1; n<=daysInMonth; n++){
+      var d = new Date(view.getFullYear(), view.getMonth(), n), e = effOf(d);
+      if (weekSeq[weekSeq.length-1] !== e.base.week) weekSeq.push(e.base.week);
+      if (e.ex) exCount[e.ex.type]++;
+      if (e.work){ work++; hours += hoursOf(e.code); }
+      else if (e.kind !== "falta") folga++;
+    }
+    var exParts=[];
+    if (exCount.troca) exParts.push(exCount.troca+(exCount.troca>1?" trocas":" troca"));
+    if (exCount.folga) exParts.push(exCount.folga+(exCount.folga>1?" folgas":" folga"));
+    if (exCount.ferias) exParts.push(exCount.ferias+" de férias");
+    if (exCount.falta) exParts.push(exCount.falta+(exCount.falta>1?" faltas":" falta"));
+    $("sumEx").textContent = exParts.length
+      ? "⇄ Exceções neste mês: "+exParts.join(" · ")+
+        " — já refletidas nos números acima (a falta não conta como turno nem folga)."
+      : "";
+    $("stWork").textContent = work;
+    $("stFolga").textContent = folga;
+    $("stHours").textContent = (Math.round(hours*10)/10).toString().replace(".",",")+"h";
+    /* semanas por ordem cronológica, agrupando consecutivas (ex.: 39–40, 1–3) */
+    var runs=[];
+    weekSeq.forEach(function(wk){
+      var last=runs[runs.length-1];
+      if (last && wk===last[1]+1) last[1]=wk; else runs.push([wk,wk]);
+    });
+    $("stWeeks").textContent = runs.length ? runs.map(function(r){
+      return r[0]===r[1] ? String(r[0]) : r[0]+"–"+r[1];
+    }).join(", ") : "—";
+  }
+
+  function renderCodes(){
+    $("codesGrid").innerHTML = Object.keys(CODES).map(function(code){
+      var kind = kindOf(code), def = CODES[code];
+      return '<div class="code-cell"><span class="c" style="color:'+KIND[kind].cor+'">'+
+        code+'</span><div class="h">'+
+        (def.nome ? def.nome+" · " : "")+describe(code)+'</div></div>';
+    }).join("");
+  }
+
+  function renderMatrix(today){
+    var curWeek = cellOf(today).week;
+    var html = '<div class="mrow head"><span class="mw">Sem</span>'+
+      ["2ª","3ª","4ª","5ª","6ª","S","D"].map(function(s){
+        return '<span class="mc">'+s+'</span>'; }).join("")+"</div>";
+    GRID.forEach(function(row, i){
+      html += '<div class="mrow'+(i+1===curWeek?" cur":"")+'">' +
+        '<span class="mw">'+(i+1)+'</span>' +
+        row.map(function(code){
+          return '<span class="mc" style="color:'+KIND[kindOf(code)].cor+'">'+code+'</span>';
+        }).join("") + "</div>";
+    });
+    $("matrixGrid").innerHTML = html;
+  }
+
+  /* ---------- imagem PNG do mês ---------- */
+  function shareMonthImage(){
+    var W=1080, H=1350, cv=document.createElement("canvas");
+    cv.width=W; cv.height=H;
+    var x=cv.getContext("2d");
+    x.fillStyle="#04050e"; x.fillRect(0,0,W,H);
+    var grad=x.createLinearGradient(0,0,W,0);
+    grad.addColorStop(0,"#00e5ff"); grad.addColorStop(.5,"#9d6bff"); grad.addColorStop(1,"#ff2e88");
+    x.fillStyle=grad; x.fillRect(0,0,W,10);
+    x.fillStyle="#00e5ff"; x.font="900 54px Orbitron, sans-serif";
+    x.fillText("TurnTron", 56, 96);
+    x.fillStyle="#ffc400"; x.font="700 30px Orbitron, sans-serif";
+    x.fillText("MATRIZ "+matrixId, 56, 142);
+    x.fillStyle="#eaf2ff"; x.font="700 46px Rajdhani, sans-serif";
+    x.fillText(cap(fmtMonth.format(view)), 56, 210);
+    var dow=["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];
+    var gx=56, gy=250, gw=W-112, cw=gw/7, ch=158;
+    x.font="700 26px Rajdhani, sans-serif"; x.textAlign="center";
+    dow.forEach(function(s,i){ x.fillStyle="#9aa7e8"; x.fillText(s, gx+cw*i+cw/2, gy); });
+    var first=new Date(view.getFullYear(), view.getMonth(), 1);
+    var start=mondayOf(first), today=startOfDay(new Date());
+    for (var i=0;i<42;i++){
+      var d=addDays(start,i), e=effOf(d), kind=e.kind;
+      var col=i%7, row=Math.floor(i/7);
+      var px=gx+col*cw+5, py=gy+18+row*ch, pw=cw-10, ph=ch-12;
+      x.globalAlpha = d.getMonth()===view.getMonth() ? 1 : 0.3;
+      x.fillStyle="#0e1230";
+      x.beginPath();
+      if (x.roundRect) x.roundRect(px,py,pw,ph,18); else x.rect(px,py,pw,ph);
+      x.fill();
+      x.strokeStyle = iso(d)===iso(today) ? "#eaf2ff" : KIND[kind].hex;
+      x.lineWidth = iso(d)===iso(today) ? 4 : 2;
+      if (x.setLineDash) x.setLineDash(e.ex ? [8,6] : []);
+      x.stroke();
+      if (x.setLineDash) x.setLineDash([]);
+      x.fillStyle="#eaf2ff"; x.font="700 30px Rajdhani, sans-serif";
+      x.fillText(String(d.getDate()), px+pw/2, py+42);
+      if (e.ex){
+        x.fillStyle="#ffc400"; x.font="700 26px Rajdhani, sans-serif";
+        x.fillText("⇄", px+pw-20, py+38);
+      }
+      x.fillStyle=KIND[kind].hex;
+      x.font="700 "+(e.label.length>2 ? 25 : 36)+"px Orbitron, sans-serif";
+      x.fillText(e.label, px+pw/2, py+90);
+      x.fillStyle="#9aa7e8"; x.font="600 21px Rajdhani, sans-serif";
+      x.fillText(e.work ? e.desc : (e.ex ? e.desc.toLowerCase() : "folga"),
+        px+pw/2, py+126);
+      x.globalAlpha=1;
+    }
+    var cyc=cellOf(today);
+    x.textAlign="left"; x.fillStyle="#9aa7e8"; x.font="600 30px Rajdhani, sans-serif";
+    x.fillText("Semana "+cyc.week+" de "+WEEKS+" hoje · ciclo de "+WEEKS+" semanas a repetir",
+      56, gy+18+6*ch+52);
+    cv.toBlob(function(blob){
+      if (!blob){ toast("Não foi possível gerar a imagem"); return; }
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="turntron-"+matrixId.toLowerCase()+"-"+view.getFullYear()+"-"+
+        String(view.getMonth()+1).padStart(2,"0")+".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      sndOk(); toast("Imagem do mês guardada (PNG)");
+    }, "image/png");
+  }
+
+  /* ---------- onboarding: configurar primeiro, ecrã principal depois ----------
+     Sem configuração guardada, a app abre no assistente (um passo de cada
+     vez) e o ecrã principal fica escondido até entrar. Quem já configurou
+     entra direto; o botão Configurar reabre o assistente sem apagar
+     exceções, e cancelar repõe a indicação anterior. Nada é guardado
+     antes do passo final. */
+  var ONBOARD_STEPS = 6;
+  function goStep(n){
+    if (n > onboardStep && onboardStep === 3){
+      var d = refDateEl.value ? parseISO(refDateEl.value) : null;
+      if (!d || isNaN(d.getTime())){
+        toast("Escolhe um dia para continuar");
+        refDateEl.focus();
+        return;
+      }
+    }
+    onboardStep = Math.min(ONBOARD_STEPS, Math.max(1, n));
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".step-panel"), function(panel){
+        panel.classList.toggle("hidden",
+          +panel.getAttribute("data-step") !== onboardStep);
+      });
+    $("onboardStepLbl").textContent = "Passo "+onboardStep+" de "+ONBOARD_STEPS;
+    $("progressFill").style.width = (onboardStep/ONBOARD_STEPS*100)+"%";
+    Array.prototype.forEach.call($("progressDots").children, function(dot, i){
+      dot.className = i+1 < onboardStep ? "done" : (i+1 === onboardStep ? "now" : "");
+    });
+    var head = document.querySelector(
+      '.step-panel[data-step="'+onboardStep+'"] .big-q');
+    if (head) head.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function showOnboarding(reconfiguring){
+    onboardSnapshot = {
+      anchorISO: confirmed ? iso(anchor) : null,
+      matrixId: matrixId,
+      refDate: refDateEl.value, refWeek: refWeekEl.value
+    };
+    onboardOpen = true;
+    if (reconfiguring){
+      /* parte de hoje e da semana atual; exceções ficam intactas */
+      refDateEl.value = iso(new Date());
+      refWeekEl.value = String(cellOf(new Date()).week);
+      onboardSnapshot.refDate = refDateEl.value;
+      onboardSnapshot.refWeek = refWeekEl.value;
+      applyInputs(false, false);
+    }
+    $("welcomeTitle").innerHTML = reconfiguring
+      ? 'Reconfigurar a <span class="accent">tua escala</span>'
+      : 'A tua escala, <span class="accent">preenchida sozinha</span>';
+    $("welcomeSub").innerHTML = reconfiguring
+      ? "Estás na <b>matriz "+matrixId+"</b>. Podes mantê-la ou trocar para a outra e confirmar outra vez o dia e a semana em que estás. As tuas <b>trocas, folgas, férias e faltas ficam guardadas</b> — nada se apaga."
+      : "O TurnTron já traz as matrizes <b>204AO (40 semanas)</b> e <b>813SP (24 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.";
+    $("cancelOnboardBtn").classList.toggle("hidden", !reconfiguring);
+    $("appMain").classList.add("hidden");
+    $("configBtn").classList.add("hidden");
+    $("onboarding").classList.remove("hidden");
+    render();
+    goStep(1);
+  }
+  function hideOnboarding(countTip){
+    onboardOpen = false;
+    onboardSnapshot = null;
+    if (countTip !== false && confirmed && !tipDismissed && tipViews <= 3){ tipViews++; persist(); }
+    $("onboarding").classList.add("hidden");
+    $("appMain").classList.remove("hidden");
+    $("configBtn").classList.remove("hidden");
+  }
+  function cancelOnboarding(){
+    if (onboardSnapshot && onboardSnapshot.anchorISO){
+      setMatrix(onboardSnapshot.matrixId);
+      buildWeekOptions(+onboardSnapshot.refWeek || 1);
+      anchor = parseISO(onboardSnapshot.anchorISO);
+      refDateEl.value = onboardSnapshot.refDate;
+      refWeekEl.value = onboardSnapshot.refWeek;
+    }
+    sndTap(); hideOnboarding(false); render();
+    toast("Configuração cancelada — a tua escala ficou como estava");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-next]"), function(btn){
+    btn.addEventListener("click", function(){ sndTap(); goStep(onboardStep+1); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function(btn){
+    btn.addEventListener("click", function(){ sndTap(); goStep(onboardStep-1); });
+  });
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".matrix-card"), function(card){
+      card.addEventListener("click", function(){
+        var id = card.getAttribute("data-matrix");
+        if (id === matrixId){ sndTap(); return; }
+        setMatrix(id);
+        /* matriz nova = semana nova: volta à 1 para ser indicada outra
+           vez; ao voltar à matriz guardada, repõe a semana que estava */
+        var week = (onboardSnapshot && id === onboardSnapshot.matrixId)
+          ? (+onboardSnapshot.refWeek || 1) : 1;
+        buildWeekOptions(week);
+        applyInputs(false, false);
+        sndTap();
+        if (savedMatrixId && id !== savedMatrixId)
+          toast("Matriz "+id+": indica outra vez a semana em que estás");
+      });
+    });
+  $("configBtn").addEventListener("click", function(){
+    sndTap(); showOnboarding(true);
+  });
+  $("cancelOnboardBtn").addEventListener("click", cancelOnboarding);
+  $("mainTipBtn").addEventListener("click", function(){
+    tipDismissed = true; persist(); sndTap(); render();
+  });
+
+  /* ---------- eventos ---------- */
+  function onInputChanged(){
+    /* no assistente, corrigir dia/semana recalcula a pré-visualização;
+       só fica guardado ao entrar/guardar no passo final */
+    applyInputs(false, false);
+    sndTap();
+  }
+  refDateEl.addEventListener("change", onInputChanged);
+  refWeekEl.addEventListener("change", onInputChanged);
+  $("weekPrev").addEventListener("click", function(){
+    var w=+refWeekEl.value||1;
+    refWeekEl.value=String(w<=1 ? WEEKS : w-1); onInputChanged();
+  });
+  $("weekNext").addEventListener("click", function(){
+    var w=+refWeekEl.value||1;
+    refWeekEl.value=String(w>=WEEKS ? 1 : w+1); onInputChanged();
+  });
+  $("applyBtn").addEventListener("click", function(){
+    var d = refDateEl.value ? parseISO(refDateEl.value) : null;
+    if (!d || isNaN(d.getTime())){ goStep(3); return; }
+    onboardSnapshot = null; /* confirmar: já não é pré-visualização */
+    applyInputs(true, true); sndOk();
+    hideOnboarding(); render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  $("prevBtn").addEventListener("click", function(){
+    view=new Date(view.getFullYear(), view.getMonth()-1, 1); sndNav(); render();
+  });
+  $("nextBtn").addEventListener("click", function(){
+    view=new Date(view.getFullYear(), view.getMonth()+1, 1); sndNav(); render();
+  });
+  $("todayBtn").addEventListener("click", function(){
+    view=startOfDay(new Date()); view.setDate(1); sndNav(); render();
+  });
+  $("shareImgBtn").addEventListener("click", shareMonthImage);
+
+  var soundBtn=$("soundBtn");
+  function renderSound(){
+    soundBtn.classList.toggle("off", !soundOn);
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    $("soundLbl").textContent = soundOn ? "Som" : "Mudo";
+    Array.prototype.forEach.call(soundBtn.querySelectorAll(".waves"), function(p){
+      p.style.display = soundOn ? "" : "none";
+    });
+  }
+  soundBtn.addEventListener("click", function(){
+    soundOn=!soundOn; renderSound();
+    persist();
+    if (soundOn) sndOk();
+    toast(soundOn ? "Som ligado" : "Som desligado");
+  });
+
+  renderSound();
+  render();
+  /* primeira abertura: assistente primeiro; já configurado: direto ao principal */
+  if (confirmed) hideOnboarding(); else showOnboarding(false);
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>

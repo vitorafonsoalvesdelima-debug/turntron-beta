@@ -1,0 +1,20 @@
+{
+  "name": "TurnTron Beta",
+  "short_name": "TurnTron",
+  "lang": "pt-PT",
+  "description": "A tua escala de turnos preenchida sozinha — matrizes 204AO e 813SP.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04050e",
+  "theme_color": "#04050e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
