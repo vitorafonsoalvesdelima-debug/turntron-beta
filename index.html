@@ -1111,8 +1111,11 @@
   }
 
   function renderNext(today){
+    /* Sempre a partir de amanhã: o turno/folga de hoje já está no
+       cartão de cima, por isso «próximo» nunca repete hoje. As
+       exceções (troca/folga/férias) contam via effOf. */
     var shift=null, off=null;
-    for (var i=0; i<WEEKS*7+366 && (!shift || !off); i++){
+    for (var i=1; i<=WEEKS*7+366 && (!shift || !off); i++){
       var d = addDays(today,i), e = effOf(d);
       if (!shift && e.work) shift={d:d,e:e};
       if (!off && !e.work && e.kind !== "falta") off={d:d,e:e};
