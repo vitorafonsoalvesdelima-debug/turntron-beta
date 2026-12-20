@@ -2,7 +2,7 @@
   "name": "TurnTron Beta",
   "short_name": "TurnTron",
   "lang": "pt-PT",
-  "description": "A tua escala de turnos preenchida sozinha — matrizes 204AO e 813SP.",
+  "description": "A tua escala de turnos preenchida sozinha — 8 matrizes.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
