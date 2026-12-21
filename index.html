@@ -544,6 +544,35 @@ try {
     background:linear-gradient(180deg,#ffd94d,var(--gold));
     box-shadow:0 0 14px rgba(255,196,0,.45)}
   html[data-mode="light"] .lang-switch{background:rgba(255,255,255,.65)}
+  /* passo de instalação (como no CashTron): cartão por plataforma com
+     os toques numerados — iPhone/Safari e Android/Chrome */
+  .platform{border:1.5px solid var(--line); border-radius:18px;
+    padding:16px; background:rgba(4,5,14,.5); margin-top:14px}
+  .platform-title{display:flex; align-items:center; gap:10px;
+    font-family:"Orbitron",sans-serif; font-weight:700; font-size:16px}
+  .platform-title .b-ic{flex:none; width:38px; height:38px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    border:1.5px solid currentColor; background:rgba(255,255,255,.04)}
+  .platform-title .b-ic svg{width:21px; height:21px}
+  .howto{list-style:none; counter-reset:how; margin:14px 0 2px; padding:0;
+    display:grid; gap:10px}
+  .howto li{position:relative; padding-left:39px; min-height:27px;
+    font-size:16.5px; line-height:1.4; color:var(--muted); font-weight:600}
+  .howto li::before{counter-increment:how; content:counter(how);
+    position:absolute; left:0; top:1px; width:27px; height:27px;
+    border-radius:50%; display:grid; place-items:center;
+    font-family:"Orbitron",sans-serif; font-size:13px; font-weight:700;
+    color:#04121a; background:linear-gradient(130deg,var(--cyan),var(--green));
+    box-shadow:0 0 12px rgba(0,229,255,.4)}
+  .howto b{color:var(--ink)}
+  .howto .key{display:inline-block; padding:0 8px; border:1.5px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--ink);
+    font-weight:700; white-space:nowrap}
+  html[data-mode="light"] .platform{background:rgba(255,255,255,.78)}
+  html[data-mode="light"] .platform-title .b-ic{background:rgba(255,255,255,.65)}
+  html[data-mode="light"] .howto li::before{
+    background:linear-gradient(130deg,#38e1ff,#2effa8);
+    box-shadow:0 0 12px rgba(0,200,140,.4)}
 
   .toast{position:fixed; left:50%;
     bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px);
@@ -921,11 +950,11 @@ try {
   <section class="onboard hidden" id="onboarding" aria-label="Configuração inicial da escala" data-i18n-aria="onboardAria">
     <div class="card onboard-card">
       <div class="onboard-top">
-        <span class="onboard-step-lbl" id="onboardStepLbl">Passo 1 de 6</span>
+        <span class="onboard-step-lbl" id="onboardStepLbl">Passo 1 de 7</span>
         <button class="cancel-btn hidden" id="cancelOnboardBtn" type="button" data-i18n="cancel">Cancelar</button>
       </div>
       <div class="progress-track" aria-hidden="true"><i id="progressFill"></i></div>
-      <div class="progress-dots" id="progressDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="progress-dots" id="progressDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
       <div class="step-panel" data-step="1">
         <div class="lang-block">
@@ -935,11 +964,40 @@ try {
             <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
           </div>
         </div>
+        <div class="step-icon gold" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/></svg>
+        </div>
+        <h2 class="big-q" tabindex="-1" data-i18n-html="installTitle">Primeiro, instala como <span class="accent">uma app</span></h2>
+        <p class="step-sub" data-i18n-html="installSub">Antes de qualquer outro passo, faz isto <b>uma vez</b>. Depois abres sempre pelo ícone no ecrã principal — é aí que a tua escala fica guardada. Se já estás a abrir pelo ícone, toca em <b>Continuar</b>.</p>
+        <div class="platform">
+          <div class="platform-title"><span class="b-ic" style="color:var(--cyan)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></span><span data-i18n="iphoneTitle">iPhone — no Safari</span></div>
+          <ol class="howto">
+            <li data-i18n-html="installI1">Toca em <span class="key">Partilhar</span> — o quadrado com a seta para cima, em baixo.</li>
+            <li data-i18n-html="installI2">Desliza para baixo e toca em <b>Adicionar ao ecrã principal</b>.</li>
+            <li data-i18n-html="installI3">Toca em <span class="key">Adicionar</span>, no canto superior direito.</li>
+            <li data-i18n-html="installI4">Fecha o Safari e abre o <b>TurnTron pelo novo ícone</b>.</li>
+          </ol>
+        </div>
+        <div class="platform">
+          <div class="platform-title"><span class="b-ic" style="color:var(--green)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg></span><span data-i18n="androidTitle">Android — no Chrome</span></div>
+          <ol class="howto">
+            <li data-i18n-html="installA1">Toca nos <span class="key">⋮</span> três pontos, no canto superior direito.</li>
+            <li data-i18n-html="installA2">Toca em <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).</li>
+            <li data-i18n-html="installA3">Confirma em <span class="key">Adicionar</span> / <span class="key">Instalar</span>.</li>
+            <li data-i18n-html="installA4">Fecha o Chrome e abre o <b>TurnTron pelo novo ícone</b>.</li>
+          </ol>
+        </div>
+        <div class="step-nav">
+          <button class="btn primary" type="button" data-next data-i18n="continueBtn">Continuar</button>
+        </div>
+      </div>
+
+      <div class="step-panel hidden" data-step="2">
         <div class="step-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
         </div>
         <h2 class="big-q" id="welcomeTitle" tabindex="-1">A tua escala, <span class="accent">preenchida sozinha</span></h2>
-        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>052PO (26 semanas)</b>, <b>073SO (18 semanas)</b>, <b>074SO (20 semanas)</b>, <b>203AO (26 semanas)</b>, <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
+        <p class="step-sub" id="welcomeSub">O TurnTron já traz as matrizes <b>052PO (26 semanas)</b>, <b>073SO (18 semanas)</b>, <b>074SO (20 semanas)</b>, <b>203AO (26 semanas)</b>, <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>837SP (20 semanas)</b>, <b>862SP (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.</p>
         <p class="intro" data-i18n-html="intro">Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.</p>
         <ul class="benefits">
           <li>
@@ -961,11 +1019,12 @@ try {
         <p class="fld-help" id="userNameHelp" data-i18n="nameHelp">O aplicativo fica personalizado: «Olá, [nome]» no ecrã principal e «Escala de [nome]» na imagem do mês. Fica guardado só neste aparelho e podes mudar depois em Configurar. Se preferires, deixa vazio.</p>
         <p class="creator"><span class="mono" aria-hidden="true">VL</span><span data-i18n-html="creator">Criado por <b class="creator-name">Vitor Lima</b> · Operador de Assistência em Escala</span></p>
         <div class="step-nav">
+          <button class="btn back" type="button" data-back data-i18n="back">‹ Voltar</button>
           <button class="btn primary" type="button" data-next data-i18n="letsGo">Vamos a isso</button>
         </div>
       </div>
 
-      <div class="step-panel hidden" data-step="2">
+      <div class="step-panel hidden" data-step="3">
         <div class="step-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
         </div>
@@ -992,6 +1051,9 @@ try {
           <button type="button" class="matrix-card" data-matrix="813SP" aria-pressed="false">
             <span class="m-name">813SP</span><span class="m-weeks">· 24 semanas</span><span class="m-check" aria-hidden="true">✓</span>
           </button>
+          <button type="button" class="matrix-card" data-matrix="837SP" aria-pressed="false">
+            <span class="m-name">837SP</span><span class="m-weeks">· 20 semanas</span><span class="m-check" aria-hidden="true">✓</span>
+          </button>
           <button type="button" class="matrix-card" data-matrix="862SP" aria-pressed="false">
             <span class="m-name">862SP</span><span class="m-weeks">· 20 semanas</span><span class="m-check" aria-hidden="true">✓</span>
           </button>
@@ -1007,7 +1069,7 @@ try {
         </div>
       </div>
 
-      <div class="step-panel hidden" data-step="3">
+      <div class="step-panel hidden" data-step="4">
         <div class="step-icon gold" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         </div>
@@ -1022,7 +1084,7 @@ try {
         </div>
       </div>
 
-      <div class="step-panel hidden" data-step="4">
+      <div class="step-panel hidden" data-step="5">
         <div class="step-icon magenta" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
         </div>
@@ -1042,7 +1104,7 @@ try {
         </div>
       </div>
 
-      <div class="step-panel hidden" data-step="5">
+      <div class="step-panel hidden" data-step="6">
         <div class="step-icon green" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
         </div>
@@ -1058,7 +1120,7 @@ try {
         </div>
       </div>
 
-      <div class="step-panel hidden" data-step="6">
+      <div class="step-panel hidden" data-step="7">
         <div class="step-icon gold" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
         </div>
@@ -1241,6 +1303,8 @@ try {
 
   /* Matrizes: 204AO (40 semanas, códigos A-P + F1/F),
      813SP (24 semanas, A Manhã / B Intermédio / C Tarde + F1/F),
+     837SP (20 semanas, Horário Especial: SP FT I, A/B/C intermédios
+     10:30/11:00/11:30 + F1/F, do PDF 837SP de 05/12/2023),
      862SP (20 semanas, A 07:00 / B 11:00 / C 14:00 / D 15:00 + F1/F),
      073SO (18 semanas, códigos
      A-E/G/H/I + F1/F), 203AO (26 semanas, H24,
@@ -1343,6 +1407,38 @@ try {
         ["F1","F","C","C","C","C","F1"],  /* 22 */
         ["F","A","A","A","A","A","F1"],   /* 23 */
         ["F","C","C","C","C","F1","F"]    /* 24 */
+      ]
+    },
+    "837SP": {
+      name: "837SP",
+      codesLabel: "A, B, C, F1, F",
+      codes: {
+        A:{start:"10:30",end:"19:00",nome:"mid"},
+        B:{start:"11:00",end:"19:30",nome:"mid"},
+        C:{start:"11:30",end:"20:00",nome:"mid"},
+        F1:{folga:"comp"}, F:{folga:"weekly"}
+      },
+      grid: [
+        ["F1","F1","A","A","A","F","B"],   /* 1 */
+        ["B","B","B","B","F1","F","C"],   /* 2 */
+        ["C","C","C","C","F1","F","A"],   /* 3 */
+        ["A","A","A","F1","F","B","B"],   /* 4 */
+        ["B","B","B","F1","F","C","C"],   /* 5 */
+        ["C","C","C","F1","F","A","A"],   /* 6 */
+        ["A","A","A","F1","F","B","B"],   /* 7 */
+        ["B","B","B","F1","F","C","C"],   /* 8 */
+        ["C","C","F1","F","A","A","A"],   /* 9 */
+        ["F","B","B","B","B","B","F1"],   /* 10 */
+        ["F1","C","C","C","C","F1","F"],   /* 11 */
+        ["A","A","F","B","B","B","B"],   /* 12 */
+        ["B","F","F1","C","C","C","C"],   /* 13 */
+        ["C","F1","F","A","A","A","F1"],   /* 14 */
+        ["B","B","B","B","B","F1","F"],   /* 15 */
+        ["C","C","C","C","C","F1","F"],   /* 16 */
+        ["A","A","F","B","B","B","B"],   /* 17 */
+        ["F1","F","C","C","C","C","C"],   /* 18 */
+        ["F1","F","A","A","A","A","A"],   /* 19 */
+        ["F1","F","B","B","B","B","B"]   /* 20 */
       ]
     },
     "862SP": {
@@ -1618,9 +1714,20 @@ try {
     modeGroup:"Modo claro ou escuro", lightMode:"Modo claro", darkMode:"Modo escuro",
     onboardAria:"Configuração inicial da escala", cancel:"Cancelar",
     stepOf:"Passo {n} de {total}",
+    installTitle:'Primeiro, instala como <span class="accent">uma app</span>',
+    installSub:"Antes de qualquer outro passo, faz isto <b>uma vez</b>. Depois abres sempre pelo ícone no ecrã principal — é aí que a tua escala fica guardada. Se já estás a abrir pelo ícone, toca em <b>Continuar</b>.",
+    iphoneTitle:"iPhone — no Safari", androidTitle:"Android — no Chrome",
+    installI1:'Toca em <span class="key">Partilhar</span> — o quadrado com a seta para cima, em baixo.',
+    installI2:"Desliza para baixo e toca em <b>Adicionar ao ecrã principal</b>.",
+    installI3:'Toca em <span class="key">Adicionar</span>, no canto superior direito.',
+    installI4:"Fecha o Safari e abre o <b>TurnTron pelo novo ícone</b>.",
+    installA1:'Toca nos <span class="key">⋮</span> três pontos, no canto superior direito.',
+    installA2:"Toca em <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).",
+    installA3:'Confirma em <span class="key">Adicionar</span> / <span class="key">Instalar</span>.',
+    installA4:"Fecha o Chrome e abre o <b>TurnTron pelo novo ícone</b>.",
     welcomeTitle:'A tua escala, <span class="accent">preenchida sozinha</span>',
     welcomeTitleRe:'Reconfigurar a <span class="accent">tua escala</span>',
-    welcomeSub:"O TurnTron já traz as matrizes <b>052PO (26 semanas)</b>, <b>073SO (18 semanas)</b>, <b>074SO (20 semanas)</b>, <b>203AO (26 semanas)</b>, <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>862SP (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.",
+    welcomeSub:"O TurnTron já traz as matrizes <b>052PO (26 semanas)</b>, <b>073SO (18 semanas)</b>, <b>074SO (20 semanas)</b>, <b>203AO (26 semanas)</b>, <b>204AO (40 semanas)</b>, <b>813SP (24 semanas)</b>, <b>837SP (20 semanas)</b>, <b>862SP (20 semanas)</b> e <b>970SP (30 semanas)</b> completas. Só precisas de escolher a tua matriz e responder a duas perguntas rápidas — e o calendário inteiro monta-se por ti.",
     welcomeSubRe:"Estás na <b>matriz {matrix}</b>. Podes mantê-la ou trocar para outra e confirmar outra vez o dia e a semana em que estás. As tuas <b>trocas, folgas, férias e faltas ficam guardadas</b> — nada se apaga.",
     intro:"Esta app foi criada para <b>facilitar a nossa rotina de trabalho</b> e libertar-nos da tarefa chata de preencher as escalas manualmente. Dizes a tua matriz, o dia e a semana em que estás — e a escala preenche-se sozinha.",
     ben1:"Sem preencher dias à mão<small>Dizes a tua matriz, o dia e a semana em que estás; o resto da escala aparece sozinho, para trás e para a frente.</small>",
@@ -1736,9 +1843,20 @@ try {
     modeGroup:"Light or dark mode", lightMode:"Light mode", darkMode:"Dark mode",
     onboardAria:"Initial schedule setup", cancel:"Cancel",
     stepOf:"Step {n} of {total}",
+    installTitle:'First, install it as <span class="accent">an app</span>',
+    installSub:"Before anything else, do this <b>once</b>. After that, always open it from the icon on your home screen — that is where your schedule is kept. If you are already opening it from the icon, tap <b>Continue</b>.",
+    iphoneTitle:"iPhone — in Safari", androidTitle:"Android — in Chrome",
+    installI1:'Tap <span class="key">Share</span> — the square with the arrow pointing up, at the bottom.',
+    installI2:"Scroll down and tap <b>Add to Home Screen</b>.",
+    installI3:'Tap <span class="key">Add</span>, in the top-right corner.',
+    installI4:"Close Safari and open <b>TurnTron from the new icon</b>.",
+    installA1:'Tap the <span class="key">⋮</span> three dots, in the top-right corner.',
+    installA2:"Tap <b>Add to Home screen</b> (or <b>Install app</b>).",
+    installA3:'Confirm with <span class="key">Add</span> / <span class="key">Install</span>.',
+    installA4:"Close Chrome and open <b>TurnTron from the new icon</b>.",
     welcomeTitle:'Your schedule, <span class="accent">filled in for you</span>',
     welcomeTitleRe:'Redo your <span class="accent">schedule setup</span>',
-    welcomeSub:"TurnTron already includes the full patterns <b>052PO (26 weeks)</b>, <b>073SO (18 weeks)</b>, <b>074SO (20 weeks)</b>, <b>203AO (26 weeks)</b>, <b>204AO (40 weeks)</b>, <b>813SP (24 weeks)</b>, <b>862SP (20 weeks)</b> and <b>970SP (30 weeks)</b>. Just pick your pattern and answer two quick questions — and your whole calendar builds itself.",
+    welcomeSub:"TurnTron already includes the full patterns <b>052PO (26 weeks)</b>, <b>073SO (18 weeks)</b>, <b>074SO (20 weeks)</b>, <b>203AO (26 weeks)</b>, <b>204AO (40 weeks)</b>, <b>813SP (24 weeks)</b>, <b>837SP (20 weeks)</b>, <b>862SP (20 weeks)</b> and <b>970SP (30 weeks)</b>. Just pick your pattern and answer two quick questions — and your whole calendar builds itself.",
     welcomeSubRe:"You are on <b>pattern {matrix}</b>. Keep it or switch to another one, then confirm the day and week you are on. Your <b>swaps, days off, holidays and absences stay saved</b> — nothing is deleted.",
     intro:"This app was made to <b>make our work routine easier</b> and free us from the boring job of filling in schedules by hand. Tell it your pattern, the day and the week you are on — and the schedule fills itself in.",
     ben1:"No filling in days by hand<small>Tell it your pattern, the day and the week you are on; the rest of the schedule appears on its own, backwards and forwards.</small>",
@@ -2216,10 +2334,10 @@ try {
     });
   }
   /* Passo a passo inicial: cada passo concluído é um «checkpoint» —
-     arpejo curto triangle que sobe de tom a cada passo (2→6), para
+     arpejo curto triangle que sobe de tom a cada passo (2→7), para
      se sentir o progresso até à missão final. */
   function sndStep(step){
-    var roots = [440,494,523,587,659]; /* A4 B4 C5 D5 E5 */
+    var roots = [440,494,523,587,659,784]; /* A4 B4 C5 D5 E5 G5 */
     var root = roots[Math.min(roots.length-1, Math.max(0, step-2))];
     beep(root,0.14,"triangle",0.07);
     beep(root*1.25,0.14,"triangle",0.07,0.07);
@@ -2958,9 +3076,9 @@ try {
      entra direto; o botão Configurar reabre o assistente sem apagar
      exceções, e cancelar repõe a indicação anterior. Nada é guardado
      antes do passo final. */
-  var ONBOARD_STEPS = 6;
+  var ONBOARD_STEPS = 7;
   function goStep(n){
-    if (n > onboardStep && onboardStep === 3){
+    if (n > onboardStep && onboardStep === 4){
       var d = refDateEl.value ? parseISO(refDateEl.value) : null;
       if (!d || isNaN(d.getTime())){
         toast(t("chooseDay"));
@@ -3111,7 +3229,7 @@ try {
   });
   $("applyBtn").addEventListener("click", function(){
     var d = refDateEl.value ? parseISO(refDateEl.value) : null;
-    if (!d || isNaN(d.getTime())){ goStep(3); return; }
+    if (!d || isNaN(d.getTime())){ goStep(4); return; }
     onboardSnapshot = null; /* confirmar: já não é pré-visualização */
     flightSeen = true; /* descolagem desta vez; depois, abertura instantânea */
     applyInputs(true, true);
